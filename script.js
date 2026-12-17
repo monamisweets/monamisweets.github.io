@@ -4,35 +4,79 @@
 
 const WINTER_ITEMS = [
   {
-    id: "winter-honey-trio",
-    title: "Новогодние медовые торты: Ёлочка, Венок и Звезда",
-    category: "winter",
-    categoryLabel: "Новый год • Медовый",
-    image: "images/84-winter-honey-tree-wreath-star.jpg",
-    desc: "Ароматные открытые медовые торты в форме ёлочки, рождественского венка и звезды со свежей голубикой и шоколадными игрушками.",
-    weight: "2 900 ₽/кг • форма",
-    orderCategory: "Торт-цифра / буква / форма",
-    defaultWeight: "1 кг (5–6 гостей)"
-  },
-  {
-    id: "winter-hatboxes-lights",
+    id: "winter-hatboxes-retro",
     title: "Круглый новогодний бокс с ретро-телевизором",
     category: "winter",
     categoryLabel: "Новый год • Хит подарка",
+    images: [
+      "images/76-winter-hatboxes-lights-ribbon.jpg",
+      "images/78-winter-round-boxes-tv-closeup.jpg",
+      "images/74-winter-round-hatboxes-retro-tv.jpg"
+    ],
     image: "images/76-winter-hatboxes-lights-ribbon.jpg",
-    desc: "Праздничная круглая шляпная коробка с золотой лентой: домашняя карамель, печенье, мадлен, вафельные трубочки, лошадка и шоколадный телевизор с кадрами любимых фильмов.",
+    desc: "Праздничная круглая шляпная коробка с золотой лентой: домашняя карамель, печенье, мадлен, трубочки, шоколадная лошадка и ретро-телевизор с кадрами «Иронии судьбы», «Девчат» и «Ну, погоди!».",
     weight: "Подарочный набор",
     orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "Набор / рулет"
   },
   {
-    id: "winter-stollen-red-boxes",
-    title: "Рождественский штоллен в подарочной коробке",
+    id: "winter-honey-cakes",
+    title: "Новогодние медовые торты: Ёлочка, Венок и Звезда",
+    category: "winter",
+    categoryLabel: "Новый год • Медовый",
+    images: [
+      "images/84-winter-honey-tree-wreath-star.jpg",
+      "images/83-winter-honey-tree-cakes.jpg"
+    ],
+    image: "images/84-winter-honey-tree-wreath-star.jpg",
+    desc: "Ароматные открытые медовые торты со сметанно-сырным кремом, свежей голубикой, шоколадными шишками, колокольчиками и табличкой «С Новым годом!».",
+    weight: "2 900 ₽/кг • форма",
+    orderCategory: "Торт-цифра / буква / форма",
+    defaultWeight: "1 кг (5–6 гостей)"
+  },
+  {
+    id: "winter-stollen",
+    title: "Рождественский штоллен с цукатами",
     category: "winter",
     categoryLabel: "Новый год • Штоллен",
+    images: [
+      "images/82-winter-stollen-red-gift-boxes.jpg",
+      "images/77-winter-christmas-stollen-slice.jpg"
+    ],
     image: "images/82-winter-stollen-red-gift-boxes.jpg",
-    desc: "Пряный выдержанный рождественский кекс с цукатами и сухофруктами, украшенный сушёным апельсином, в красной коробке с лентой и открыткой.",
+    desc: "Пряный выдержанный рождественский кекс с обилием сухофруктов, цукатов, апельсина, корицы и бадьяна — в красной подарочной коробке с лентой и биркой.",
     weight: "Подарочная упаковка",
+    orderCategory: "Новогодняя коллекция / Подарочный набор",
+    defaultWeight: "Набор / рулет"
+  },
+  {
+    id: "winter-kartoshka",
+    title: "Пирожное «Картошка» с начинкой в новогодних обёртках",
+    category: "winter",
+    categoryLabel: "Новый год • Картошка",
+    images: [
+      "images/81-winter-kartoshka-cut-filling.jpg",
+      "images/79-winter-kartoshka-3pc-red-box.jpg",
+      "images/80-winter-kartoshka-5pc-white-box.jpg"
+    ],
+    image: "images/81-winter-kartoshka-cut-filling.jpg",
+    desc: "Насыщенное шоколадное пирожное «Картошка» с нежным сливочным центром в винтажных праздничных обёртках с Дедом Морозом, овечкой и ёлочкой — наборы по 3 и 5 шт.",
+    weight: "Наборы 3 / 5 шт",
+    orderCategory: "Новогодняя коллекция / Подарочный набор",
+    defaultWeight: "Набор / рулет"
+  },
+  {
+    id: "winter-gift-boxes",
+    title: "Новогодние боксы: кекс, карамель и мадлен",
+    category: "winter",
+    categoryLabel: "Новый год • Боксы",
+    images: [
+      "images/73-winter-box-stollen-caramel-madeleine.jpg",
+      "images/75-winter-gift-boxes-assortment.jpg"
+    ],
+    image: "images/73-winter-box-stollen-caramel-madeleine.jpg",
+    desc: "Подарочные коробочки разных форматов: мини-штоллен с грецким орехом и апельсином, баночка домашней карамели, миндальное печенье, мадлен в шоколаде и вафельные трубочки.",
+    weight: "Разные форматы",
     orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "Набор / рулет"
   },
@@ -41,109 +85,13 @@ const WINTER_ITEMS = [
     title: "Новогодние фигурные макаронс",
     category: "winter",
     categoryLabel: "Новый год • Макаронс",
+    images: [
+      "images/85-winter-macarons-snowman-tree.jpg"
+    ],
     image: "images/85-winter-macarons-snowman-tree.jpg",
     desc: "Праздничные миндальные макаронс в форме снеговика, ёлочного шарика со снежинкой, ёлочки, подарка и оленёнка в прозрачных пеналах.",
     weight: "Подарочные наборы",
     orderCategory: "Макаронс / Подарочный набор",
-    defaultWeight: "Набор / рулет"
-  },
-  {
-    id: "winter-kartoshka-cut",
-    title: "Пирожное «Картошка» с начинкой (в разрезе)",
-    category: "winter",
-    categoryLabel: "Новый год • Картошка",
-    image: "images/81-winter-kartoshka-cut-filling.jpg",
-    desc: "Насыщенное шоколадное пирожное «Картошка» с нежным сливочным центром в винтажной новогодней обёртке — в коробке с красной лентой.",
-    weight: "Наборы 3 / 5 шт",
-    orderCategory: "Новогодняя коллекция / Подарочный набор",
-    defaultWeight: "Набор / рулет"
-  },
-  {
-    id: "winter-box-stollen-caramel",
-    title: "Новогодний бокс: кекс, карамель, мадлен и печенье",
-    category: "winter",
-    categoryLabel: "Новый год • Бокс",
-    image: "images/73-winter-box-stollen-caramel-madeleine.jpg",
-    desc: "Уютный подарочный набор: мини-штоллен с грецким орехом и апельсином, баночка домашней карамели, миндальное печенье, шоколадная мадлен и трубочка с малиной.",
-    weight: "Подарочный бокс",
-    orderCategory: "Новогодняя коллекция / Подарочный набор",
-    defaultWeight: "Набор / рулет"
-  },
-  {
-    id: "winter-honey-tree-boxes",
-    title: "Медовый торт «Новогодняя ёлочка»",
-    category: "winter",
-    categoryLabel: "Новый год • Ёлочка",
-    image: "images/83-winter-honey-tree-cakes.jpg",
-    desc: "Нарядный медовый торт-ёлочка со сметанно-сырным кремом, свежей голубикой, шоколадными шишками, колокольчиками и табличкой «С Новым годом!».",
-    weight: "2 900 ₽/кг",
-    orderCategory: "Торт-цифра / буква / форма",
-    defaultWeight: "1 кг (5–6 гостей)"
-  },
-  {
-    id: "winter-gift-boxes-assortment",
-    title: "Новогодние комплименты: мадлен, кексы и карамель",
-    category: "winter",
-    categoryLabel: "Новый год • Комплименты",
-    image: "images/75-winter-gift-boxes-assortment.jpg",
-    desc: "Коллекция подарочных коробочек разных форматов: наборы мадлен в шоколаде с вафельными трубочками, мини-кексы с карамелью и новогодние бирки.",
-    weight: "Разные форматы",
-    orderCategory: "Новогодняя коллекция / Подарочный набор",
-    defaultWeight: "Набор / рулет"
-  },
-  {
-    id: "winter-stollen-slice",
-    title: "Рождественский кекс-штоллен в разрезе",
-    category: "winter",
-    categoryLabel: "Новый год • Разрез",
-    image: "images/77-winter-christmas-stollen-slice.jpg",
-    desc: "Богатый пряный мякиш с обилием ароматных сухофруктов, цукатов, апельсина, корицы и бадьяна — насыщенный вкус зимнего праздника.",
-    weight: "На заказ",
-    orderCategory: "Новогодняя коллекция / Подарочный набор",
-    defaultWeight: "Набор / рулет"
-  },
-  {
-    id: "winter-round-hatboxes-set",
-    title: "Корпоративные и семейные круглые боксы",
-    category: "winter",
-    categoryLabel: "Новый год • Ассорти",
-    image: "images/74-winter-round-hatboxes-retro-tv.jpg",
-    desc: "Нарядные круглые боксы для коллег, друзей и семьи: солёная карамель, мадлен, печенье, шоколадные медальоны и съедобный ретро-телевизор.",
-    weight: "Подарочный набор",
-    orderCategory: "Новогодняя коллекция / Подарочный набор",
-    defaultWeight: "Набор / рулет"
-  },
-  {
-    id: "winter-round-boxes-closeup",
-    title: "Наборы с любимыми новогодними фильмами",
-    category: "winter",
-    categoryLabel: "Новый год • Детали",
-    image: "images/78-winter-round-boxes-tv-closeup.jpg",
-    desc: "Шоколадные мини-телевизоры с кадрами из «Иронии судьбы» и «Ну, погоди!», домашняя карамель, шоколадные лошадки, печенье и трубочки с фисташкой.",
-    weight: "Подарочный набор",
-    orderCategory: "Новогодняя коллекция / Подарочный набор",
-    defaultWeight: "Набор / рулет"
-  },
-  {
-    id: "winter-kartoshka-3pc",
-    title: "Новогодние пирожные в красной коробке (3 шт)",
-    category: "winter",
-    categoryLabel: "Новый год • 3 шт",
-    image: "images/79-winter-kartoshka-3pc-red-box.jpg",
-    desc: "Эффектный комплимент в красной коробочке с золотой лентой: 3 шоколадных пирожных в праздничных винтажных обёртках с Дедом Морозом, овечкой и ёлочкой.",
-    weight: "Набор 3 шт",
-    orderCategory: "Новогодняя коллекция / Подарочный набор",
-    defaultWeight: "Набор / рулет"
-  },
-  {
-    id: "winter-kartoshka-5pc",
-    title: "Новогодние пирожные в белой коробке (5 шт)",
-    category: "winter",
-    categoryLabel: "Новый год • 5 шт",
-    image: "images/80-winter-kartoshka-5pc-white-box.jpg",
-    desc: "Пять нежных шоколадных пирожных с начинкой в нарядных новогодних обёртках с иллюстрациями — готовый подарок к зимнему чаепитию.",
-    weight: "Набор 5 шт",
-    orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "Набор / рулет"
   }
 ];
@@ -1165,25 +1113,57 @@ function initWinterSnow() {
   container.appendChild(frag);
 }
 
-/* ---------- Winter Collection Rendering ---------- */
+/* ---------- Winter Collection Rendering (with in-card photo galleries) ---------- */
 function renderWinterCollection() {
   const grid = document.getElementById("winterGrid");
   const moreWrap = document.getElementById("winterMoreWrap");
-  const moreBtn = document.getElementById("winterMoreBtn");
   if (!grid) return;
 
-  const isMobile = isMobileViewport();
-  const shouldTruncate = !isMobile && !showAllWinter && WINTER_ITEMS.length > INITIAL_WINTER_LIMIT;
-  const visibleItems = shouldTruncate ? WINTER_ITEMS.slice(0, INITIAL_WINTER_LIMIT) : WINTER_ITEMS;
+  if (moreWrap) moreWrap.hidden = true;
 
-  grid.innerHTML = visibleItems
-    .map(
-      (item, idx) => `
-      <article class="cake-card" style="--stagger: ${Math.min(idx, 7) * 45}ms">
-        <div class="cake-media" data-open-winter-lightbox="${idx}">
-          <img src="${item.image}" alt="${escapeHtml(item.title)}" loading="lazy" />
+  // Build flat lightbox slides across all grouped winter photos so user can browse every angle in Lightbox too
+  const flatWinterSlides = [];
+  const itemStartOffset = new Map();
+  WINTER_ITEMS.forEach((item) => {
+    itemStartOffset.set(item.id, flatWinterSlides.length);
+    const photos = item.images && item.images.length ? item.images : [item.image];
+    photos.forEach((src, photoIdx) => {
+      flatWinterSlides.push({
+        ...item,
+        image: src,
+        categoryLabel:
+          photos.length > 1
+            ? `${item.categoryLabel} • Фото ${photoIdx + 1}/${photos.length}`
+            : item.categoryLabel
+      });
+    });
+  });
+
+  grid.innerHTML = WINTER_ITEMS.map((item, idx) => {
+    const photos = item.images && item.images.length ? item.images : [item.image];
+    const hasGallery = photos.length > 1;
+    return `
+      <article class="cake-card" data-winter-card="${item.id}" style="--stagger: ${Math.min(idx, 5) * 45}ms">
+        <div class="cake-media" data-open-winter-lightbox="${item.id}">
+          <img src="${photos[0]}" alt="${escapeHtml(item.title)}" loading="lazy" />
           <span class="cake-badge">${escapeHtml(item.categoryLabel)}</span>
-          <button type="button" class="cake-zoom-hint" aria-label="Увеличить фото ${escapeHtml(item.title)}">⤢</button>
+          ${
+            hasGallery
+              ? `
+            <span class="card-gallery-count" data-gallery-count>1 / ${photos.length}</span>
+            <button type="button" class="card-gallery-nav card-gallery-prev" data-gallery-step="-1" aria-label="Предыдущее фото">‹</button>
+            <button type="button" class="card-gallery-nav card-gallery-next" data-gallery-step="1" aria-label="Следующее фото">›</button>
+            <div class="card-gallery-dots" role="tablist" aria-label="Фотографии десерта">
+              ${photos
+                .map(
+                  (_, dotIdx) =>
+                    `<button type="button" class="card-gallery-dot${dotIdx === 0 ? " is-active" : ""}" data-gallery-dot="${dotIdx}" aria-label="Фото ${dotIdx + 1}"></button>`
+                )
+                .join("")}
+            </div>
+          `
+              : `<button type="button" class="cake-zoom-hint" aria-label="Увеличить фото ${escapeHtml(item.title)}">⤢</button>`
+          }
         </div>
         <div class="cake-body">
           <h3 class="cake-title">${escapeHtml(item.title)}</h3>
@@ -1196,24 +1176,51 @@ function renderWinterCollection() {
           </div>
         </div>
       </article>
-    `
-    )
-    .join("");
+    `;
+  }).join("");
 
-  if (moreWrap && moreBtn) {
-    if (!isMobile && WINTER_ITEMS.length > INITIAL_WINTER_LIMIT) {
-      moreWrap.hidden = false;
-      moreBtn.textContent = showAllWinter
-        ? "Свернуть новогоднюю коллекцию"
-        : `Показать всю новогоднюю коллекцию (${WINTER_ITEMS.length})`;
-    } else {
-      moreWrap.hidden = true;
-    }
-  }
+  // Wire each card's internal photo slider
+  grid.querySelectorAll("[data-winter-card]").forEach((card) => {
+    const itemId = card.dataset.winterCard;
+    const item = WINTER_ITEMS.find((entry) => entry.id === itemId);
+    if (!item) return;
 
-  grid.querySelectorAll("[data-open-winter-lightbox]").forEach((el) => {
-    el.addEventListener("click", () => {
-      openLightbox(visibleItems, Number(el.dataset.openWinterLightbox));
+    const photos = item.images && item.images.length ? item.images : [item.image];
+    let currentSlide = 0;
+    const mediaEl = card.querySelector(".cake-media");
+    const imgEl = mediaEl.querySelector("img");
+    const countEl = card.querySelector("[data-gallery-count]");
+    const dots = card.querySelectorAll("[data-gallery-dot]");
+
+    const goToSlide = (nextIdx) => {
+      if (photos.length <= 1) return;
+      currentSlide = (nextIdx + photos.length) % photos.length;
+      imgEl.classList.add("is-switching");
+      setTimeout(() => {
+        imgEl.src = photos[currentSlide];
+        imgEl.classList.remove("is-switching");
+      }, 90);
+      if (countEl) countEl.textContent = `${currentSlide + 1} / ${photos.length}`;
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === currentSlide));
+    };
+
+    card.querySelectorAll("[data-gallery-step]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        goToSlide(currentSlide + Number(btn.dataset.galleryStep));
+      });
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", (e) => {
+        e.stopPropagation();
+        goToSlide(Number(dot.dataset.galleryDot));
+      });
+    });
+
+    mediaEl.addEventListener("click", () => {
+      const startIndex = (itemStartOffset.get(itemId) || 0) + currentSlide;
+      openLightbox(flatWinterSlides, startIndex);
     });
   });
 

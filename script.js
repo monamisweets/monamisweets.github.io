@@ -89,7 +89,7 @@ const WINTER_ITEMS = [
       "images/85-winter-macarons-snowman-tree.jpg"
     ],
     image: "images/85-winter-macarons-snowman-tree.jpg",
-    desc: "Праздничные миндальные макаронс в форме снеговика, ёлочного шарика со снежинкой, ёлочки, подарка и оленёнка в прозрачных пеналах.",
+    desc: "Праздничные миндальные макаронс в праздничных формах и пеналах.",
     weight: "3 шт — 900 ₽",
     orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "Набор / рулет"

@@ -1090,6 +1090,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFormatPrefills();
   initLightbox();
   initOrderConstructor();
+  initHorizontalWheelScroll();
   initScrollReveal();
 
   mobileMedia.addEventListener("change", () => {
@@ -1734,6 +1735,42 @@ function updateOrderSummary() {
   const tgBtn = document.getElementById("telegramSubmit");
   if (waBtn) waBtn.href = `https://wa.me/${PHONE_NUMBER}?text=${encodedMessage}`;
   if (tgBtn) tgBtn.href = `https://t.me/+${PHONE_NUMBER}?text=${encodedMessage}`;
+}
+
+/* ---------- Horizontal Mouse Wheel & Drag Scroll (Desktop Narrow View) ---------- */
+function initHorizontalWheelScroll() {
+  const selectors = [
+    ".winter-grid",
+    ".fillings-grid",
+    ".formats-grid",
+    ".filter-bar",
+    ".winter-highlights",
+    ".weight-pills"
+  ];
+  const scrollers = document.querySelectorAll(selectors.join(", "));
+
+  scrollers.forEach((el) => {
+    el.addEventListener(
+      "wheel",
+      (event) => {
+        const maxScrollLeft = el.scrollWidth - el.clientWidth;
+        if (maxScrollLeft <= 2) return;
+        if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+        const scrollingRight = event.deltaY > 0;
+        const atStart = el.scrollLeft <= 1;
+        const atEnd = el.scrollLeft >= maxScrollLeft - 1;
+
+        if ((scrollingRight && atEnd) || (!scrollingRight && atStart)) {
+          return;
+        }
+
+        event.preventDefault();
+        el.scrollLeft += event.deltaY * 1.15;
+      },
+      { passive: false }
+    );
+  });
 }
 
 /* ---------- Scroll Reveal ---------- */

@@ -4,8 +4,24 @@
 
 const WINTER_ITEMS = [
   {
+    id: "winter-kartoshka",
+    title: "Пирожное «Картошка» с начинкой в новогодних обёртках",
+    category: "winter",
+    categoryLabel: "Новый год • Картошка",
+    images: [
+      "images/79-winter-kartoshka-3pc-red-box.jpg",
+      "images/80-winter-kartoshka-5pc-white-box.jpg",
+      "images/81-winter-kartoshka-cut-filling.jpg"
+    ],
+    image: "images/79-winter-kartoshka-3pc-red-box.jpg",
+    desc: "Насыщенное шоколадное пирожное «Картошка» с нежным сливочным центром в винтажных праздничных обёртках с Дедом Морозом, овечкой и ёлочкой — наборы по 3 и 5 шт.",
+    weight: "Наборы 3 / 5 шт",
+    orderCategory: "Новогодняя коллекция / Подарочный набор",
+    defaultWeight: "Набор / рулет"
+  },
+  {
     id: "winter-hatboxes-retro",
-    title: "Круглый новогодний бокс с ретро-телевизором",
+    title: "Круглый новогодний бокс",
     category: "winter",
     categoryLabel: "Новый год • Хит подарка",
     images: [
@@ -14,7 +30,7 @@ const WINTER_ITEMS = [
       "images/74-winter-round-hatboxes-retro-tv.jpg"
     ],
     image: "images/76-winter-hatboxes-lights-ribbon.jpg",
-    desc: "Праздничная круглая шляпная коробка с золотой лентой: домашняя карамель, печенье, мадлен, трубочки, шоколадная лошадка и ретро-телевизор с кадрами «Иронии судьбы», «Девчат» и «Ну, погоди!».",
+    desc: "Наборы с ассорти сладостей: печенье апельсиновое, миндально-ванильное с карамелью, Мадлен шоколадные и лимонные, песочное печенье в глазури, баночка карамели, шоколадный декор, шоколадка-телевизор с картинками из любимых фильмов.",
     weight: "Подарочный набор",
     orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "Набор / рулет"
@@ -50,22 +66,6 @@ const WINTER_ITEMS = [
     defaultWeight: "Набор / рулет"
   },
   {
-    id: "winter-kartoshka",
-    title: "Пирожное «Картошка» с начинкой в новогодних обёртках",
-    category: "winter",
-    categoryLabel: "Новый год • Картошка",
-    images: [
-      "images/81-winter-kartoshka-cut-filling.jpg",
-      "images/79-winter-kartoshka-3pc-red-box.jpg",
-      "images/80-winter-kartoshka-5pc-white-box.jpg"
-    ],
-    image: "images/81-winter-kartoshka-cut-filling.jpg",
-    desc: "Насыщенное шоколадное пирожное «Картошка» с нежным сливочным центром в винтажных праздничных обёртках с Дедом Морозом, овечкой и ёлочкой — наборы по 3 и 5 шт.",
-    weight: "Наборы 3 / 5 шт",
-    orderCategory: "Новогодняя коллекция / Подарочный набор",
-    defaultWeight: "Набор / рулет"
-  },
-  {
     id: "winter-gift-boxes",
     title: "Новогодние боксы: кекс, карамель и мадлен",
     category: "winter",
@@ -75,7 +75,7 @@ const WINTER_ITEMS = [
       "images/75-winter-gift-boxes-assortment.jpg"
     ],
     image: "images/73-winter-box-stollen-caramel-madeleine.jpg",
-    desc: "Подарочные коробочки разных форматов: мини-штоллен с грецким орехом и апельсином, баночка домашней карамели, миндальное печенье, мадлен в шоколаде и вафельные трубочки.",
+    desc: "Кекс, карамель, мадлен, лимонный кукис, песочное печенье.",
     weight: "Разные форматы",
     orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "Набор / рулет"

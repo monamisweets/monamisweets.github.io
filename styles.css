@@ -1387,6 +1387,22 @@ button {
   color: var(--berry);
 }
 
+.price-pill-winter {
+  background: rgba(34, 72, 60, 0.1);
+  color: #22483c;
+}
+
+.price-card-winter {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #ffffff 0%, #f6f2eb 100%);
+  border-color: rgba(34, 72, 60, 0.22);
+}
+
+.price-list-two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 34px;
+}
+
 .price-list {
   list-style: none;
   margin: 0;
@@ -2376,7 +2392,8 @@ a.contact-card:hover {
   .winter-header,
   .about-grid,
   .order-shell,
-  .price-grid {
+  .price-grid,
+  .price-list-two-col {
     grid-template-columns: 1fr;
   }
 
@@ -2811,6 +2828,11 @@ a.contact-card:hover {
   /* Price List Mobile Tabs */
   .price-mobile-tabs {
     display: flex;
+  }
+
+  .price-tab {
+    padding: 9px 8px;
+    font-size: 12px;
   }
 
   .price-card {

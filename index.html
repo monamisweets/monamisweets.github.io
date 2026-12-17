@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261217d" />
+  <link rel="stylesheet" href="styles.css?v=20261217g" />
 </head>
 <body>
   <!-- Subtle ambient watercolor backdrop -->
@@ -364,7 +364,10 @@
         </div>
 
         <div class="price-mobile-tabs" role="tablist" aria-label="Раздел прайса">
-          <button type="button" class="price-tab is-active" data-price-tab="cakes" role="tab" aria-selected="true">
+          <button type="button" class="price-tab is-active" data-price-tab="winter" role="tab" aria-selected="true">
+            ❄️ Новый год
+          </button>
+          <button type="button" class="price-tab" data-price-tab="cakes" role="tab" aria-selected="false">
             Торты и рулеты
           </button>
           <button type="button" class="price-tab" data-price-tab="sweets" role="tab" aria-selected="false">
@@ -373,8 +376,81 @@
         </div>
 
         <div class="price-grid">
+          <!-- New Year Collection Price Card -->
+          <article class="price-card price-card-winter is-mobile-active reveal" data-price-panel="winter">
+            <div class="price-card-head">
+              <div>
+                <span class="price-card-kicker">Сезонный прайс • Новый год</span>
+                <h3>Новогодняя коллекция</h3>
+              </div>
+              <span class="price-pill price-pill-winter">❄️ К празднику</span>
+            </div>
+
+            <ul class="price-list price-list-two-col">
+              <li class="price-row" data-price-select="Новогодняя коллекция / Подарочный набор" data-price-note="Пирожное «Картошка» с начинкой в новогодних обёртках">
+                <div class="price-item-info">
+                  <strong>Пирожное «Картошка» в новогодних обёртках</strong>
+                  <span>Набор 3 шт — 1 300 ₽ • 5 шт — 2 000 ₽</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">1 300 / 2 000 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Новогодняя коллекция / Подарочный набор" data-price-note="Круглый новогодний бокс">
+                <div class="price-item-info">
+                  <strong>Круглый новогодний бокс</strong>
+                  <span>Ассорти сладостей, карамель и шоколадка-телевизор</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">2 300 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Новогодняя коллекция / Подарочный набор" data-price-note="Новогодние медовые торты: Ёлочка, Венок и Звезда">
+                <div class="price-item-info">
+                  <strong>Новогодние медовые торты (Ёлочка / Венок / Звезда)</strong>
+                  <span>1 кг — 3 300 ₽ • 1,5 кг — 4 600 ₽</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">3 300 / 4 600 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Новогодняя коллекция / Подарочный набор" data-price-note="Рождественский штоллен с цукатами">
+                <div class="price-item-info">
+                  <strong>Рождественский штоллен с цукатами</strong>
+                  <span>В подарочной коробке с лентой</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">2 400 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Новогодняя коллекция / Подарочный набор" data-price-note="Новогодние боксы: кекс, карамель и мадлен">
+                <div class="price-item-info">
+                  <strong>Новогодние боксы: кекс, карамель и мадлен</strong>
+                  <span>Кекс, карамель, мадлен, лимонный кукис, песочное печенье</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">1 200 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Новогодняя коллекция / Подарочный набор" data-price-note="Новогодние фигурные макаронс">
+                <div class="price-item-info">
+                  <strong>Новогодние фигурные макаронс</strong>
+                  <span>Набор 3 шт в прозрачном пенале</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">900 ₽</span>
+              </li>
+            </ul>
+
+            <div class="price-card-foot">
+              <button type="button" class="text-link" data-prefill-category="Новогодняя коллекция / Подарочный набор">
+                Заказать новогодний набор →
+              </button>
+            </div>
+          </article>
+
           <!-- Cakes & Rolls Card -->
-          <article class="price-card is-mobile-active reveal" data-price-panel="cakes">
+          <article class="price-card reveal" data-price-panel="cakes">
             <div class="price-card-head">
               <div>
                 <span class="price-card-kicker">За 1 кг / за торт</span>
@@ -1089,6 +1165,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261217f"></script>
+  <script src="script.js?v=20261217g"></script>
 </body>
 </html>

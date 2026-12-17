@@ -15,7 +15,7 @@ const WINTER_ITEMS = [
     ],
     image: "images/79-winter-kartoshka-3pc-red-box.jpg",
     desc: "Насыщенное шоколадное пирожное «Картошка» с нежным сливочным центром в винтажных праздничных обёртках с Дедом Морозом, овечкой и ёлочкой — наборы по 3 и 5 шт.",
-    weight: "Наборы 3 / 5 шт",
+    weight: "3 шт — 1 300 ₽ • 5 шт — 2 000 ₽",
     orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "Набор / рулет"
   },
@@ -31,7 +31,7 @@ const WINTER_ITEMS = [
     ],
     image: "images/76-winter-hatboxes-lights-ribbon.jpg",
     desc: "Наборы с ассорти сладостей: печенье апельсиновое, миндально-ванильное с карамелью, Мадлен шоколадные и лимонные, песочное печенье в глазури, баночка карамели, шоколадный декор, шоколадка-телевизор с картинками из любимых фильмов.",
-    weight: "Подарочный набор",
+    weight: "2 300 ₽",
     orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "Набор / рулет"
   },
@@ -61,7 +61,7 @@ const WINTER_ITEMS = [
     ],
     image: "images/82-winter-stollen-red-gift-boxes.jpg",
     desc: "Пряный выдержанный рождественский кекс с обилием сухофруктов, цукатов, апельсина, корицы и бадьяна — в красной подарочной коробке с лентой и биркой.",
-    weight: "Подарочная упаковка",
+    weight: "2 400 ₽",
     orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "Набор / рулет"
   },
@@ -76,7 +76,7 @@ const WINTER_ITEMS = [
     ],
     image: "images/73-winter-box-stollen-caramel-madeleine.jpg",
     desc: "Кекс, карамель, мадлен, лимонный кукис, песочное печенье.",
-    weight: "Разные форматы",
+    weight: "1 200 ₽",
     orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "Набор / рулет"
   },
@@ -90,8 +90,8 @@ const WINTER_ITEMS = [
     ],
     image: "images/85-winter-macarons-snowman-tree.jpg",
     desc: "Праздничные миндальные макаронс в форме снеговика, ёлочного шарика со снежинкой, ёлочки, подарка и оленёнка в прозрачных пеналах.",
-    weight: "Подарочные наборы",
-    orderCategory: "Макаронс / Подарочный набор",
+    weight: "3 шт — 900 ₽",
+    orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "Набор / рулет"
   }
 ];
@@ -1476,8 +1476,13 @@ function initPriceRows() {
         selectWeightPill("Бенто (~0.5 кг, 1–3 гостя)");
       } else if (cat.includes("от 3 ярусов")) {
         selectWeightPill("6–14 кг (свадебный / ярусный)");
-      } else if (cat.includes("Штучные") || cat.includes("Макаронс") || cat.includes("рулет")) {
-        selectWeightPill("Набор / рулет");
+      } else if (
+        cat.includes("Штучные") ||
+        cat.includes("Макаронс") ||
+        cat.includes("рулет") ||
+        cat.includes("Новогодняя коллекция")
+      ) {
+        selectWeightPill(note.includes("медовые торты") ? "1 кг (5–6 гостей)" : "Набор / рулет");
       } else if (selectedWeight.includes("Набор") || selectedWeight.includes("Бенто")) {
         selectWeightPill("2 кг (10–12 гостей)");
       }
@@ -1679,10 +1684,14 @@ function formatRub(amount) {
 }
 
 function estimateOrderPrice(category, weightLabel, reference = "") {
-  if (reference.includes("Новогодние медовые торты")) {
-    return "1 кг — 3 300 ₽ • 1,5 кг — 4 600 ₽";
-  }
-  if (category === "Новогодняя коллекция / Подарочный набор") return "Уточним по составу набора";
+  const refLower = reference.toLowerCase();
+  if (refLower.includes("картошка")) return "3 шт — 1 300 ₽ • 5 шт — 2 000 ₽";
+  if (refLower.includes("круглый новогодний бокс")) return "2 300 ₽";
+  if (refLower.includes("новогодние медовые торты")) return "1 кг — 3 300 ₽ • 1,5 кг — 4 600 ₽";
+  if (refLower.includes("штоллен")) return "2 400 ₽";
+  if (refLower.includes("кекс, карамель и мадлен")) return "1 200 ₽";
+  if (refLower.includes("новогодние фигурные макаронс")) return "3 шт — 900 ₽";
+  if (category === "Новогодняя коллекция / Подарочный набор") return "900 – 4 600 ₽ (по прайсу)";
   if (category === "Бенто-торт") return "1 500 – 1 800 ₽";
   if (category === "Меренговый рулет") return "2 000 ₽ / кг";
   if (category === "Макаронс / Подарочный набор") return "190 ₽ / шт (от 6 шт — от 1 140 ₽)";

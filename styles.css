@@ -2565,11 +2565,19 @@ a.contact-card:hover {
     display: flex;
     overflow-x: auto;
     gap: 12px;
-    scroll-snap-type: x proximity;
+    scroll-snap-type: none;
     padding: 2px 12px 10px;
     margin-inline: -12px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    cursor: grab;
+  }
+
+  .winter-grid.is-dragging,
+  .fillings-grid.is-dragging,
+  .formats-grid.is-dragging {
+    cursor: grabbing;
+    user-select: none;
   }
 
   .winter-grid::-webkit-scrollbar {
@@ -2653,11 +2661,12 @@ a.contact-card:hover {
     display: flex;
     overflow-x: auto;
     gap: 12px;
-    scroll-snap-type: x proximity;
+    scroll-snap-type: none;
     padding: 2px 12px 10px;
     margin-inline: -12px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    cursor: grab;
   }
 
   .fillings-grid::-webkit-scrollbar {
@@ -2735,11 +2744,21 @@ a.contact-card:hover {
     display: flex;
     overflow-x: auto;
     gap: 12px;
-    scroll-snap-type: x proximity;
+    scroll-snap-type: none;
     padding: 2px 12px 10px;
     margin-inline: -12px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    cursor: grab;
+  }
+
+  @media (pointer: coarse) {
+    .winter-grid,
+    .fillings-grid,
+    .formats-grid {
+      scroll-snap-type: x proximity;
+      cursor: auto;
+    }
   }
 
   .formats-grid::-webkit-scrollbar {

@@ -1755,9 +1755,14 @@ function initHorizontalWheelScroll() {
       (event) => {
         const maxScrollLeft = el.scrollWidth - el.clientWidth;
         if (maxScrollLeft <= 2) return;
-        if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
 
-        const scrollingRight = event.deltaY > 0;
+        let delta = event.deltaY;
+        if (event.deltaMode === 1) delta *= 32;
+        else if (event.deltaMode === 2) delta *= el.clientWidth;
+
+        if (Math.abs(delta) <= Math.abs(event.deltaX)) return;
+
+        const scrollingRight = delta > 0;
         const atStart = el.scrollLeft <= 1;
         const atEnd = el.scrollLeft >= maxScrollLeft - 1;
 
@@ -1766,9 +1771,51 @@ function initHorizontalWheelScroll() {
         }
 
         event.preventDefault();
-        el.scrollLeft += event.deltaY * 1.15;
+        el.scrollLeft += delta * 1.6;
       },
       { passive: false }
+    );
+
+    // Also allow click-and-drag scrolling with a mouse on PC
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    let moved = false;
+
+    el.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      if (el.scrollWidth <= el.clientWidth + 2) return;
+      if (e.target.closest("button, a, input, select")) return;
+      isDown = true;
+      moved = false;
+      startX = e.pageX;
+      startScroll = el.scrollLeft;
+      el.classList.add("is-dragging");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 5) moved = true;
+      el.scrollLeft = startScroll - dx;
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!isDown) return;
+      isDown = false;
+      el.classList.remove("is-dragging");
+    });
+
+    el.addEventListener(
+      "click",
+      (e) => {
+        if (moved) {
+          e.preventDefault();
+          e.stopPropagation();
+          moved = false;
+        }
+      },
+      true
     );
   });
 }

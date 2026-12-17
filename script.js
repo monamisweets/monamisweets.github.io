@@ -45,9 +45,9 @@ const WINTER_ITEMS = [
       "images/83-winter-honey-tree-cakes.jpg"
     ],
     image: "images/84-winter-honey-tree-wreath-star.jpg",
-    desc: "Ароматные открытые медовые торты со сметанно-сырным кремом, свежей голубикой, шоколадными шишками, колокольчиками и табличкой «С Новым годом!».",
-    weight: "2 900 ₽/кг • форма",
-    orderCategory: "Торт-цифра / буква / форма",
+    desc: "Ароматные открытые медовые торты со сметанно-сырным кремом, ягодной начинкой, свежей голубикой и шоколадным декором.",
+    weight: "1 кг — 3 300 ₽ • 1,5 кг — 4 600 ₽",
+    orderCategory: "Новогодняя коллекция / Подарочный набор",
     defaultWeight: "1 кг (5–6 гостей)"
   },
   {
@@ -1678,7 +1678,10 @@ function formatRub(amount) {
   return `${Math.round(amount).toLocaleString("ru-RU")} ₽`;
 }
 
-function estimateOrderPrice(category, weightLabel) {
+function estimateOrderPrice(category, weightLabel, reference = "") {
+  if (reference.includes("Новогодние медовые торты")) {
+    return "1 кг — 3 300 ₽ • 1,5 кг — 4 600 ₽";
+  }
   if (category === "Новогодняя коллекция / Подарочный набор") return "Уточним по составу набора";
   if (category === "Бенто-торт") return "1 500 – 1 800 ₽";
   if (category === "Меренговый рулет") return "2 000 ₽ / кг";
@@ -1725,7 +1728,7 @@ function updateOrderSummary() {
 
   const priceEl = document.getElementById("sumPrice");
   if (priceEl) {
-    priceEl.textContent = estimateOrderPrice(category, selectedWeight);
+    priceEl.textContent = estimateOrderPrice(category, selectedWeight, reference);
   }
 
   const refRow = document.getElementById("sumRefRow");

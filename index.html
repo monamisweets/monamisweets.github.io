@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MON AMI SWEETS — Авторские торты, муссы и десерты в Краснодаре</title>
+  <meta
+    name="description"
+    content="Кондитерская MON AMI SWEETS в центре Краснодара. Авторские бисквитные и муссовые торты, бенто-торты, меренговые рулеты, свадебные торты до 14 кг, макаронс с пищевой печатью и порционные десерты на заказ. Только натуральные ингредиенты."
+  />
+  <link rel="icon" type="image/png" href="images/01-logo-mon-ami-sweets.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient watercolor backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="blob blob-pink"></span>
+    <span class="blob blob-blue"></span>
+    <span class="blob blob-lavender"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Mon Ami Sweets — на главную">
+        <span class="brand-emblem">
+          <img src="images/01-logo-mon-ami-sweets.png" alt="Логотип Mon Ami Sweets" width="44" height="44" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">MON AMI</span>
+          <span class="brand-sub">SWEETS • КРАСНОДАР</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#winter" class="nav-winter">Новогодняя коллекция</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#fillings">Начинки</a>
+        <a href="#prices">Прайс</a>
+        <a href="#formats">Форматы</a>
+        <a href="#about">О студии</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79064329870" class="header-phone">+7 (906) 432-98-70</a>
+        <a href="#order" class="btn btn-primary btn-sm header-order-btn">Заказать</a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <a href="#winter" class="mobile-link">Новогодняя коллекция ❄️</a>
+      <a href="#catalog" class="mobile-link">Каталог работ</a>
+      <a href="#fillings" class="mobile-link">Начинки</a>
+      <a href="#prices" class="mobile-link">Прайс-лист</a>
+      <a href="#formats" class="mobile-link">Форматы и подарки</a>
+      <a href="#about" class="mobile-link">О кондитерской</a>
+      <a href="#how-to-order" class="mobile-link">Как заказать</a>
+      <a href="#order" class="mobile-link">Собрать заказ</a>
+      <a href="#contacts" class="mobile-link">Контакты</a>
+      <div class="mobile-drawer-footer">
+        <a href="tel:+79064329870" class="btn btn-outline btn-full">+7 (906) 432-98-70</a>
+        <a href="#order" class="btn btn-primary btn-full mobile-link">Оформить заявку</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Краснодар, Центр • Десерты на заказ</span>
+          </div>
+
+          <h1 class="hero-title">
+            Авторские торты, <em>муссы и сладости</em> ручной работы
+          </h1>
+
+          <p class="hero-lead">
+            Кондитерская Екатерины <strong>Mon Ami Sweets</strong> в центре Краснодара.
+            Создаём бисквитные и муссовые торты, бенто, меренговые рулеты, макаронс с пищевой печатью
+            и порционные десерты — только из натуральных ингредиентов.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#winter" class="btn btn-primary btn-lg">Новогодняя коллекция ❄️</a>
+            <a href="#order" class="btn btn-outline btn-lg">Собрать заказ</a>
+            <a href="#catalog" class="btn btn-ghost btn-lg">Смотреть каталог</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div class="stat-item">
+              <dt>940+</dt>
+              <dd>работ в портфолио</dd>
+            </div>
+            <div class="stat-item">
+              <dt>100%</dt>
+              <dd>натуральные ингредиенты</dd>
+            </div>
+            <div class="stat-item">
+              <dt>от 1 кг</dt>
+              <dd>торты на заказ</dd>
+            </div>
+            <div class="stat-item">
+              <dt>до 14 кг</dt>
+              <dd>свадебные и ярусные</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal">
+          <span class="deco-sparkle sparkle-1" aria-hidden="true">✦</span>
+          <span class="deco-sparkle sparkle-2" aria-hidden="true">✧</span>
+          <span class="deco-sparkle sparkle-3" aria-hidden="true">✦</span>
+
+          <figure class="hero-main-card">
+            <img
+              src="images/05-cake-pink-roses-floral.png"
+              alt="Авторский нежно-розовый торт с розами Mon Ami Sweets на мраморном столе"
+              fetchpriority="high"
+            />
+            <figcaption class="hero-caption">
+              <span class="caption-tag">Фирменный стиль</span>
+              <span>Нежный цветочный декор ручной работы</span>
+            </figcaption>
+          </figure>
+
+          <figure class="hero-float-card">
+            <img
+              src="images/02-bento-love-heart-mousse.png"
+              alt="Бенто-торт Love и муссовый торт в форме сердца"
+            />
+            <figcaption>Бенто &amp; муссы</figcaption>
+          </figure>
+
+          <div class="hero-badge" aria-label="Преимущество кондитерской">
+            <span class="badge-icon" aria-hidden="true">✦</span>
+            <div>
+              <strong>Только натуральный состав</strong>
+              <span>Краснодар, Центр</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialties Marquee Ribbon -->
+    <section class="ribbon" aria-label="Направления кондитерской">
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>❄️ Новогодняя коллекция</span>
+            <span class="sep" aria-hidden="true">✦</span>
+            <span>Бисквитные торты</span>
+            <span class="sep" aria-hidden="true">✦</span>
+            <span>Муссовые торты</span>
+            <span class="sep" aria-hidden="true">✦</span>
+            <span>Бенто-торты</span>
+            <span class="sep" aria-hidden="true">✦</span>
+            <span>Меренговые рулеты</span>
+            <span class="sep" aria-hidden="true">✦</span>
+            <span>Свадебные ярусы</span>
+            <span class="sep" aria-hidden="true">✦</span>
+            <span>Макаронс с печатью</span>
+            <span class="sep" aria-hidden="true">✦</span>
+            <span>Порционные десерты</span>
+            <span class="sep" aria-hidden="true">✦</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>❄️ Новогодняя коллекция</span>
+            <span class="sep">✦</span>
+            <span>Бисквитные торты</span>
+            <span class="sep">✦</span>
+            <span>Муссовые торты</span>
+            <span class="sep">✦</span>
+            <span>Бенто-торты</span>
+            <span class="sep">✦</span>
+            <span>Меренговые рулеты</span>
+            <span class="sep">✦</span>
+            <span>Свадебные ярусы</span>
+            <span class="sep">✦</span>
+            <span>Макаронс с печатью</span>
+            <span class="sep">✦</span>
+            <span>Порционные десерты</span>
+            <span class="sep">✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Winter & New Year Collection Section -->
+    <section class="section section-winter" id="winter">
+      <div class="winter-snow" id="winterSnow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="winter-banner reveal">
+          <span class="banner-ornament ornament-tl" aria-hidden="true">✦</span>
+          <span class="banner-ornament ornament-br" aria-hidden="true">✦</span>
+          <div class="winter-header">
+            <div>
+              <span class="winter-kicker">❄️ Сезонная серия • Новый год и Рождество</span>
+              <h2 class="section-title">Новогодняя коллекция подарков и десертов</h2>
+            </div>
+            <p class="section-desc">
+              Новогодние подарочные боксы с домашней карамелью и ретро-шоколадом, ароматные рождественские
+              штоллены, медовые ёлочки, венки и звёзды, пирожные «Картошка» с начинкой и новогодние макаронс.
+            </p>
+          </div>
+
+          <div class="winter-highlights">
+            <span class="winter-chip">🎄 Медовые ёлочки и венки</span>
+            <span class="winter-chip">🎁 Подарочные боксы</span>
+            <span class="winter-chip">🍊 Рождественские штоллены</span>
+            <span class="winter-chip">❄️ Макаронс и «Картошка»</span>
+          </div>
+        </div>
+
+        <div class="swipe-hint" aria-hidden="true">
+          <span>Листайте коллекцию (13)</span>
+          <span class="swipe-arrow">→</span>
+        </div>
+
+        <div class="catalog-grid winter-grid" id="winterGrid">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+
+        <div class="catalog-more-wrap" id="winterMoreWrap" hidden>
+          <button type="button" class="btn btn-outline btn-lg" id="winterMoreBtn">
+            Показать всю новогоднюю коллекцию (13)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog / Portfolio Section -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">Портфолио работ</span>
+            <h2 class="section-title">Каталог тортов и десертов</h2>
+          </div>
+          <p class="section-desc">
+            Реальные работы из портфолио Mon Ami Sweets. Нажмите на любое фото, чтобы рассмотреть детали,
+            или выберите «Хочу такой», чтобы сразу подставить десерт в заявку.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Фильтр категорий каталога">
+          <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+            Все работы <span class="count">64</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="signature" role="tab" aria-selected="false">
+            Цветочные и авторские <span class="count">19</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="mousse" role="tab" aria-selected="false">
+            Муссовые и бенто <span class="count">11</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="portion" role="tab" aria-selected="false">
+            Рулеты, макаронс и порционные <span class="count">9</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="kids" role="tab" aria-selected="false">
+            Детские торты <span class="count">19</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="milestone" role="tab" aria-selected="false">
+            Юбилейные и ярусные <span class="count">6</span>
+          </button>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+
+        <div class="catalog-more-wrap" id="catalogMoreWrap" hidden>
+          <button type="button" class="btn btn-outline btn-lg" id="catalogMoreBtn">
+            Показать все работы
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fillings Section -->
+    <section class="section section-tinted" id="fillings">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">Вкусовая карта</span>
+            <h2 class="section-title">Начинки из натуральных ингредиентов</h2>
+          </div>
+          <p class="section-desc">
+            Все начинки из реального меню Mon Ami Sweets — от классического медовика и нежных ягодных
+            бисквитов до многослойных муссовых сочетаний.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Фильтр начинок">
+          <button class="filling-tab is-active" type="button" data-filling-filter="all" role="tab" aria-selected="true">
+            Все вкусы (22)
+          </button>
+          <button class="filling-tab" type="button" data-filling-filter="berry" role="tab" aria-selected="false">
+            Ягодные и фруктовые (11)
+          </button>
+          <button class="filling-tab" type="button" data-filling-filter="chocolate" role="tab" aria-selected="false">
+            Шоколадные и карамельные (6)
+          </button>
+          <button class="filling-tab" type="button" data-filling-filter="special" role="tab" aria-selected="false">
+            Медовые, ореховые и с чизкейком (5)
+          </button>
+        </div>
+
+        <div class="swipe-hint" aria-hidden="true">
+          <span>Листайте вкусы</span>
+          <span class="swipe-arrow">→</span>
+        </div>
+
+        <div class="fillings-grid" id="fillingsGrid">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+
+        <div class="catalog-more-wrap" id="fillingsMoreWrap" hidden>
+          <button type="button" class="btn btn-outline btn-lg" id="fillingsMoreBtn">
+            Показать все начинки (22)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Price List Section -->
+    <section class="section" id="prices">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">Актуальная стоимость</span>
+            <h2 class="section-title">Прайс-лист</h2>
+          </div>
+          <p class="section-desc">
+            Прозрачные цены на торты, рулеты и порционные сладости. Нажмите на нужную позицию или
+            воспользуйтесь конструктором ниже, чтобы сразу собрать заявку.
+          </p>
+        </div>
+
+        <div class="price-mobile-tabs" role="tablist" aria-label="Раздел прайса">
+          <button type="button" class="price-tab is-active" data-price-tab="cakes" role="tab" aria-selected="true">
+            Торты и рулеты
+          </button>
+          <button type="button" class="price-tab" data-price-tab="sweets" role="tab" aria-selected="false">
+            Штучные от 6 шт
+          </button>
+        </div>
+
+        <div class="price-grid">
+          <!-- Cakes & Rolls Card -->
+          <article class="price-card is-mobile-active reveal" data-price-panel="cakes">
+            <div class="price-card-head">
+              <div>
+                <span class="price-card-kicker">За 1 кг / за торт</span>
+                <h3>Торты и рулеты</h3>
+              </div>
+              <span class="price-pill">От 1 кг</span>
+            </div>
+
+            <ul class="price-list">
+              <li class="price-row" data-price-select="Бисквитный торт (мин. декор)">
+                <div class="price-item-info">
+                  <strong>Бисквитный торт — минимальный декор</strong>
+                  <span>Минимальный декор считается в общий вес</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">2 700 ₽<small>/кг</small></span>
+              </li>
+
+              <li class="price-row" data-price-select="Бисквитный торт (сложный декор / ганаш)">
+                <div class="price-item-info">
+                  <strong>Бисквитный торт — сложный декор или шоколадный ганаш</strong>
+                  <span>Сложное оформление или покрытие ганашем</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">2 900 ₽<small>/кг</small></span>
+              </li>
+
+              <li class="price-row" data-price-select="Торт-цифра / буква / форма">
+                <div class="price-item-info">
+                  <strong>Торт-цифра / буква / форма</strong>
+                  <span>Открытый фигурный торт</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">2 900 ₽<small>/кг</small></span>
+              </li>
+
+              <li class="price-row" data-price-select="Свадебный / ярусный торт (от 3 ярусов)">
+                <div class="price-item-info">
+                  <strong>Ярусные и свадебные торты</strong>
+                  <span>От 3 ярусов</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">3 200 ₽<small>/кг</small></span>
+              </li>
+
+              <li class="price-row" data-price-select="Муссовый торт">
+                <div class="price-item-info">
+                  <strong>Муссовый торт</strong>
+                  <span>Зеркальная глазурь или шоколадный велюр</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">4 000 ₽<small>/кг</small></span>
+              </li>
+
+              <li class="price-row" data-price-select="Бенто-торт">
+                <div class="price-item-info">
+                  <strong>Бенто-торт</strong>
+                  <span>Зависит от сложности декора</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">1 500–1 800 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Меренговый рулет">
+                <div class="price-item-info">
+                  <strong>Меренговый рулет</strong>
+                  <span>Ягодный, кокосовый, с фисташкой или маракуйей</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">2 000 ₽<small>/кг</small></span>
+              </li>
+            </ul>
+
+            <div class="price-card-foot">
+              <button type="button" class="text-link" data-prefill-category="Бисквитный торт (мин. декор)">
+                Рассчитать торт в конструкторе →
+              </button>
+            </div>
+          </article>
+
+          <!-- Piece Sweets Card -->
+          <article class="price-card reveal" data-price-panel="sweets">
+            <div class="price-card-head">
+              <div>
+                <span class="price-card-kicker">Цена за 1 штуку</span>
+                <h3>Штучные сладости</h3>
+              </div>
+              <span class="price-pill price-pill-berry">Заказ от 6 шт</span>
+            </div>
+
+            <ul class="price-list price-list-compact">
+              <li class="price-row" data-price-select="Штучные сладости (от 6 шт)" data-price-note="Капкейки">
+                <div class="price-item-info">
+                  <strong>Капкейк</strong>
+                  <span>300 ₽ в декоре праздника</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">250–300 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Макаронс / Подарочный набор" data-price-note="Макаронс">
+                <div class="price-item-info">
+                  <strong>Макаронс</strong>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">190 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Штучные сладости (от 6 шт)" data-price-note="Кейк-попсы">
+                <div class="price-item-info">
+                  <strong>Кейк-попс</strong>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">120 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Штучные сладости (от 6 шт)" data-price-note="Кейк-попс эскимо">
+                <div class="price-item-info">
+                  <strong>Кейк-попс в форме эскимо</strong>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">220 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Штучные сладости (от 6 шт)" data-price-note="Корзинки из фило с ягодами">
+                <div class="price-item-info">
+                  <strong>Корзинки из фило с ягодами</strong>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">200 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Штучные сладости (от 6 шт)" data-price-note="Павлова">
+                <div class="price-item-info">
+                  <strong>Павлова</strong>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">350 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Штучные сладости (от 6 шт)" data-price-note="Десерты в стакане (трайфл)">
+                <div class="price-item-info">
+                  <strong>Десерты в стакане (трайфл)</strong>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">450 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Штучные сладости (от 6 шт)" data-price-note="Муссовые пирожные">
+                <div class="price-item-info">
+                  <strong>Муссовые пирожные</strong>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">350 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Штучные сладости (от 6 шт)" data-price-note="Печенье миндальное">
+                <div class="price-item-info">
+                  <strong>Печенье миндальное</strong>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">80 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Штучные сладости (от 6 шт)" data-price-note="Печенье Бейлиз / клюква / миндаль">
+                <div class="price-item-info">
+                  <strong>Печенье Бейлиз / клюква / миндаль</strong>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">95 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Штучные сладости (от 6 шт)" data-price-note="Конфеты трюфели">
+                <div class="price-item-info">
+                  <strong>Конфеты трюфели</strong>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">90 ₽</span>
+              </li>
+
+              <li class="price-row" data-price-select="Штучные сладости (от 6 шт)" data-price-note="Зефир">
+                <div class="price-item-info">
+                  <strong>Зефир</strong>
+                  <span>Уменьшенный — 70 ₽</span>
+                </div>
+                <span class="price-dots" aria-hidden="true"></span>
+                <span class="price-val">90 ₽</span>
+              </li>
+            </ul>
+
+            <div class="price-card-foot">
+              <button type="button" class="text-link" data-prefill-category="Штучные сладости (от 6 шт)">
+                Собрать набор от 6 шт →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Additional Formats & Events Section -->
+    <section class="section section-tinted" id="formats">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">Больше, чем просто торты</span>
+            <h2 class="section-title">Праздничные форматы и подарки</h2>
+          </div>
+          <p class="section-desc">
+            Свадебные многоярусные торты, именные макаронс с пищевой печатью, меренговые рулеты,
+            порционные десерты и сезонные наборы к праздникам.
+          </p>
+        </div>
+
+        <div class="swipe-hint" aria-hidden="true">
+          <span>Листайте форматы</span>
+          <span class="swipe-arrow">→</span>
+        </div>
+
+        <div class="formats-grid">
+          <article class="format-card reveal">
+            <div class="format-medallion">
+              <img src="images/20-highlight-wedding-2tier-floral.png" alt="Двухъярусный свадебный торт с розами" loading="lazy" />
+            </div>
+            <h3>Свадебные и ярусные торты</h3>
+            <p>
+              От 1 до 4 ярусов весом до <strong>14 кг</strong>: полуоткрытые торты с ягодами и эустомой,
+              мраморный эффект, вафельные и рисовые паруса, сусальное золото, живые цветы и разные начинки в каждом ярусе.
+            </p>
+            <button type="button" class="text-link" data-prefill-category="Свадебный / ярусный торт (от 3 ярусов)">
+              Запросить расчёт →
+            </button>
+          </article>
+
+          <article class="format-card reveal">
+            <div class="format-medallion-pair">
+              <div class="format-medallion">
+                <img src="images/36-macarons-kraft-5pc-printed.png" alt="Крафтовые наборы макаронс с пищевой печатью" loading="lazy" />
+              </div>
+              <div class="format-medallion format-medallion-sm">
+                <img src="images/37-macarons-9pc-printed-box.png" alt="Коробка из 9 макаронс с рисунками и надписями" loading="lazy" />
+              </div>
+            </div>
+            <h3>Макаронс и пищевая печать</h3>
+            <p>
+              Вкусы: <strong>мята, маракуйя, солёная карамель, фисташка</strong>. Делаем макаронс с пищевой печатью,
+              в форме сердец и зайчиков — в подарочных коробках по 3, 5, 9, 10 и 12 штук и комплименты гостям.
+            </p>
+            <button type="button" class="text-link" data-prefill-category="Макаронс / Подарочный набор">
+              Заказать набор →
+            </button>
+          </article>
+
+          <article class="format-card reveal">
+            <div class="format-medallion-pair">
+              <div class="format-medallion">
+                <img src="images/24-portion-panna-cotta-tartlets.png" alt="Порционные корзинки фило и панна-котта" loading="lazy" />
+              </div>
+              <div class="format-medallion format-medallion-sm">
+                <img src="images/22-meringue-roll-berries.png" alt="Меренговые рулеты с ягодами и цветами" loading="lazy" />
+              </div>
+            </div>
+            <h3>Порционные десерты, рулеты и подарки</h3>
+            <p>
+              <strong>Меренговые рулеты</strong> (2 000 ₽/кг), <strong>корзинки фило</strong> (200 ₽),
+              Павлова (350 ₽), трайфлы в стакане (450 ₽), капкейки (250–300 ₽), муссовые пирожные (350 ₽),
+              кейк-попсы и эскимо, конфеты трюфели, миндальное печенье и зефир. Заказ штучных сладостей — от 6 шт.
+            </p>
+            <button type="button" class="text-link" data-prefill-category="Штучные сладости (от 6 шт)">
+              Подобрать набор →
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Studio Section -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-collage reveal">
+          <figure class="collage-primary">
+            <img
+              src="images/06-cake-white-eustoma-wafer-hd.jpg"
+              alt="Белый торт с вафельной бумагой и живыми цветами эустомы"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="collage-secondary">
+            <img
+              src="images/26-mousse-2tier-3kg.png"
+              alt="Двухъярусный муссовый торт с мраморной глазурью, красным сердцем и малиной"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-kicker">О кондитерской</span>
+          <h2 class="section-title">Эстетика в каждой детали и натуральный вкус</h2>
+          <p class="about-text">
+            Кондитерская <strong>Mon Ami Sweets</strong> — авторский проект <strong>Екатерины</strong>
+            в центре Краснодара. За плечами более 940 работ: от камерных бенто-тортов и меренговых рулетов
+            до сложных многоярусных свадебных тортов весом до 14 кг.
+          </p>
+          <p class="about-text">
+            В декоре используем вафельную и рисовую бумагу, кремовые рюши в стиле Ламбет, зеркальную глазурь,
+            шоколадный велюр, пластичный шоколад, сахарную и пищевую печать, свежие ягоды и живые цветы.
+          </p>
+
+          <ul class="craft-list">
+            <li>
+              <span class="craft-mark" aria-hidden="true">01</span>
+              <div>
+                <strong>Только натуральные ингредиенты</strong>
+                <p>Свежие ягоды, орехи, натуральный шоколад, нежные муссы и сбалансированные кремы.</p>
+              </div>
+            </li>
+            <li>
+              <span class="craft-mark" aria-hidden="true">02</span>
+              <div>
+                <strong>Индивидуальное оформление</strong>
+                <p>Подбираем дизайн, палитру, ярусность и начинку под ваш повод — от детского дня рождения до свадьбы.</p>
+              </div>
+            </li>
+            <li>
+              <span class="craft-mark" aria-hidden="true">03</span>
+              <div>
+                <strong>Удобный центр Краснодара</strong>
+                <p>Район ТК «Центр Города» — удобно забрать заказ самостоятельно, условия доставки обсуждаются при заказе.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Order Section -->
+    <section class="section section-tinted" id="how-to-order">
+      <div class="container">
+        <div class="section-header section-header-center reveal">
+          <span class="section-kicker">Простой процесс</span>
+          <h2 class="section-title">Как оформить заказ</h2>
+          <p class="section-desc">
+            Заказать торт можно весом от 1 кг (для камерного праздника на 5–6 гостей), бенто-торт
+            подойдёт для 1–3 человек, а для масштабных торжеств делаем ярусные торты до 14 кг.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <span class="step-num">01</span>
+            <h3>Выберите формат и вкус</h3>
+            <p>Определитесь с видом десерта, примерным весом и любимой начинкой — или доверьте подбор Екатерине.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-num">02</span>
+            <h3>Согласуем декор и стоимость</h3>
+            <p>Отправьте заявку с референсом и датой — обсудим оформление, вес и точную стоимость заказа.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-num">03</span>
+            <h3>Приготовление к вашей дате</h3>
+            <p>Создаём десерт вручную из натуральных ингредиентов и аккуратно упаковываем в подарочную коробку.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-num">04</span>
+            <h3>Получение в Краснодаре</h3>
+            <p>Самовывоз в центре Краснодара (район ТК «Центр Города»), возможность доставки согласуем при переписке.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Order Constructor Section -->
+    <section class="section section-order" id="order">
+      <div class="container">
+        <div class="order-shell reveal">
+          <div class="order-form-col">
+            <span class="section-kicker">Конструктор заявки</span>
+            <h2 class="section-title">Собрать идеальный заказ</h2>
+            <p class="order-subtitle">
+              Заполните параметры — мы сформируем готовое сообщение с деталями вашего десерта,
+              которое можно в один клик отправить Екатерине в Telegram, MAX, WhatsApp или скопировать для Direct.
+            </p>
+
+            <form id="orderForm" class="order-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="orderCategory">Категория десерта</label>
+                  <select id="orderCategory" name="category">
+                    <option value="Новогодняя коллекция / Подарочный набор">Новогодняя коллекция / Подарочный набор</option>
+                    <option value="Бисквитный торт (мин. декор)">Бисквитный торт — мин. декор (2 700 ₽/кг)</option>
+                    <option value="Бисквитный торт (сложный декор / ганаш)">Бисквитный — сложный декор / ганаш (2 900 ₽/кг)</option>
+                    <option value="Торт-цифра / буква / форма">Торт-цифра / буква / форма (2 900 ₽/кг)</option>
+                    <option value="Свадебный / ярусный торт (от 3 ярусов)">Ярусный и свадебный от 3 ярусов (3 200 ₽/кг)</option>
+                    <option value="Муссовый торт">Муссовый торт (4 000 ₽/кг)</option>
+                    <option value="Бенто-торт">Бенто-торт (1 500–1 800 ₽)</option>
+                    <option value="Меренговый рулет">Меренговый рулет (2 000 ₽/кг)</option>
+                    <option value="Макаронс / Подарочный набор">Макаронс (190 ₽/шт, от 6 шт)</option>
+                    <option value="Штучные сладости (от 6 шт)">Штучные сладости (от 6 шт)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="orderFilling">Начинка</label>
+                  <select id="orderFilling" name="filling">
+                    <option value="Посоветуйте начинку">Посоветуйте лучшую начинку</option>
+                    <option value="Ваниль–клубника или клубника/банан">Ваниль–клубника или клубника/банан</option>
+                    <option value="Шоколад–вишня или чёрная смородина">Шоколад–вишня или чёрная смородина</option>
+                    <option value="Шоколад–банан–хрустящий слой">Шоколад–банан–хрустящий слой</option>
+                    <option value="Фундук–молочный шоколад">Фундук–молочный шоколад</option>
+                    <option value="Рафаэлло (классический / клубничный / маракуйя)">Рафаэлло (классический / клубничный / маракуйя)</option>
+                    <option value="Манго–карамель–кокос">Манго–карамель–кокос</option>
+                    <option value="Мак–клубника–лимон">Мак–клубника–лимон</option>
+                    <option value="Апельсин–манго–малина">Апельсин–манго–малина</option>
+                    <option value="Медовик со сметанно-сырным кремом">Медовик со сметанно-сырным кремом</option>
+                    <option value="Красный бархат с ягодными слоями">Красный бархат с ягодными слоями</option>
+                    <option value="Фундучно-грушевый с карамелью">Фундучно-грушевый с карамелью</option>
+                    <option value="Морковно-ореховый с апельсином или карамелью">Морковно-ореховый с апельсином или карамелью</option>
+                    <option value="Морковно-вишнёвый с грецким орехом">Морковно-вишнёвый с грецким орехом</option>
+                    <option value="Миндаль–вишня">Миндаль–вишня</option>
+                    <option value="Фисташка–малина">Фисташка–малина</option>
+                    <option value="Кокос–молочный шоколад–кофейный мусс">Кокос–молочный шоколад–кофейный мусс</option>
+                    <option value="Черника–кокос">Черника–кокос</option>
+                    <option value="Экзотик (манго–маракуйя)">Экзотик (манго–маракуйя)</option>
+                    <option value="Сникерс">Сникерс</option>
+                    <option value="Молочный ломтик (2 шоколада)">Молочный ломтик (2 шоколада)</option>
+                    <option value="Лаванда–черника–лимон">Лаванда–черника–лимон</option>
+                    <option value="С чизкейком внутри: печенье Орео или ваниль–клубника">С чизкейком внутри: печенье Орео или ваниль–клубника</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Примерный вес / формат</label>
+                <div class="weight-pills" id="weightPills">
+                  <button type="button" class="weight-pill" data-weight="Бенто (~0.5 кг, 1–3 гостя)">Бенто (~0.5 кг)</button>
+                  <button type="button" class="weight-pill" data-weight="1 кг (5–6 гостей)">1 кг</button>
+                  <button type="button" class="weight-pill is-active" data-weight="2 кг (10–12 гостей)">2 кг</button>
+                  <button type="button" class="weight-pill" data-weight="2.5–3 кг (14–18 гостей)">2.5–3 кг</button>
+                  <button type="button" class="weight-pill" data-weight="4–5 кг (20–30 гостей)">4–5 кг</button>
+                  <button type="button" class="weight-pill" data-weight="6–14 кг (свадебный / ярусный)">6–14 кг</button>
+                  <button type="button" class="weight-pill" data-weight="Набор / рулет">Набор / рулет</button>
+                </div>
+                <p class="field-hint" id="guestHint">Оптимальный формат для компании из 10–12 гостей — подходит для большинства дизайнов.</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="orderDate">Дата праздника</label>
+                  <input type="date" id="orderDate" name="date" />
+                </div>
+
+                <div class="form-group">
+                  <label for="orderReference">Понравившийся референс</label>
+                  <input
+                    type="text"
+                    id="orderReference"
+                    name="reference"
+                    placeholder="Например: Нежные розы"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="orderName">Ваше имя</label>
+                  <input type="text" id="orderName" name="name" placeholder="Как к вам обращаться?" />
+                </div>
+
+                <div class="form-group">
+                  <label for="orderDelivery">Получение</label>
+                  <select id="orderDelivery" name="delivery">
+                    <option value="Самовывоз (Краснодар, Центр)">Самовывоз (Краснодар, Центр)</option>
+                    <option value="Уточнить доставку по Краснодару">Уточнить доставку по Краснодару</option>
+                    <option value="Уточню при переписке">Уточню позже</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="orderNotes">Пожелания по декору и надписи</label>
+                <textarea
+                  id="orderNotes"
+                  name="notes"
+                  rows="3"
+                  placeholder="Цветовая гамма, надпись на торте, тематика, вкусы макаронс или пожелания по составу..."
+                ></textarea>
+              </div>
+            </form>
+          </div>
+
+          <aside class="order-summary-col" aria-label="Сводка вашей заявки">
+            <div class="summary-card">
+              <div class="summary-head">
+                <img src="images/01-logo-mon-ami-sweets.png" alt="" width="40" height="40" />
+                <div>
+                  <span class="summary-kicker">Ваша заявка</span>
+                  <h3>MON AMI SWEETS</h3>
+                </div>
+              </div>
+
+              <dl class="summary-list" id="summaryList">
+                <div>
+                  <dt>Десерт</dt>
+                  <dd id="sumCategory">Бисквитный торт (мин. декор)</dd>
+                </div>
+                <div>
+                  <dt>Вес / объём</dt>
+                  <dd id="sumWeight">2 кг (10–12 гостей)</dd>
+                </div>
+                <div class="summary-price-row">
+                  <dt>Ориентир</dt>
+                  <dd id="sumPrice">от 5 400 ₽</dd>
+                </div>
+                <div>
+                  <dt>Начинка</dt>
+                  <dd id="sumFilling">Посоветуйте начинку</dd>
+                </div>
+                <div>
+                  <dt>Дата</dt>
+                  <dd id="sumDate">Уточню при переписке</dd>
+                </div>
+                <div>
+                  <dt>Получение</dt>
+                  <dd id="sumDelivery">Самовывоз (Краснодар, Центр)</dd>
+                </div>
+                <div id="sumRefRow" hidden>
+                  <dt>Референс</dt>
+                  <dd id="sumReference">—</dd>
+                </div>
+              </dl>
+
+              <p class="summary-note">
+                Точную стоимость с учётом выбранной начинки, веса и декора Екатерина подскажет
+                сразу после получения заявки.
+              </p>
+
+              <div class="summary-actions">
+                <a
+                  id="telegramSubmit"
+                  href="https://t.me/+79064329870"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-full"
+                >
+                  Отправить в Telegram
+                </a>
+                <a
+                  id="maxSubmit"
+                  href="https://max.ru/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline btn-full"
+                >
+                  Отправить в MAX
+                </a>
+                <a
+                  id="whatsappSubmit"
+                  href="https://wa.me/79064329870"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline btn-full"
+                >
+                  Отправить в WhatsApp
+                </a>
+                <button type="button" id="copyOrderBtn" class="btn btn-outline btn-full">
+                  Скопировать текст заявки
+                </button>
+                <a href="tel:+79064329870" class="btn btn-ghost btn-full">
+                  Позвонить: +7 (906) 432-98-70
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section class="section contacts-section" id="contacts">
+      <div class="container">
+        <div class="contacts-grid reveal">
+          <div class="contacts-info">
+            <span class="section-kicker">Связь с кондитерской</span>
+            <h2 class="section-title">Будем рады создать десерт для вашего праздника</h2>
+            <p class="section-desc">
+              Пишите или звоните, чтобы забронировать дату, уточнить стоимость
+              и обсудить оформление вашего будущего торта или набора.
+            </p>
+          </div>
+
+          <div class="contact-cards contact-cards-5">
+            <a href="tel:+79064329870" class="contact-card">
+              <span class="contact-label">Телефон и WhatsApp</span>
+              <strong class="contact-value">+7 (906) 432-98-70</strong>
+              <span class="contact-sub">Екатерина • звонок / WhatsApp</span>
+            </a>
+
+            <a
+              href="https://t.me/+79064329870"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <span class="contact-label">Telegram</span>
+              <strong class="contact-value">Написать в Telegram</strong>
+              <span class="contact-sub">По номеру +7 (906) 432-98-70</span>
+            </a>
+
+            <a
+              id="maxContactCard"
+              href="https://max.ru/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <span class="contact-label">Мессенджер MAX</span>
+              <strong class="contact-value">+7 (906) 432-98-70</strong>
+              <span class="contact-sub">Нажмите, чтобы скопировать номер и открыть MAX</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/monamisweets/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <span class="contact-label">Instagram</span>
+              <strong class="contact-value">@monamisweets</strong>
+              <span class="contact-sub">940+ фото наших работ</span>
+            </a>
+
+            <div class="contact-card">
+              <span class="contact-label">Локация</span>
+              <strong class="contact-value">Краснодар, Центр</strong>
+              <span class="contact-sub">Район ТК «Центр Города» • самовывоз</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="images/01-logo-mon-ami-sweets.png" alt="Mon Ami Sweets" width="38" height="38" />
+        <div>
+          <strong>MON AMI SWEETS</strong>
+          <span>Авторские торты, муссы и сладости • Краснодар</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#winter">Новогодняя коллекция</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#fillings">Начинки</a>
+        <a href="#prices">Прайс</a>
+        <a href="#formats">Форматы</a>
+        <a href="#order">Заказать</a>
+        <a href="https://t.me/+79064329870" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" title="MAX: +7 (906) 432-98-70">MAX</a>
+        <a href="https://wa.me/79064329870" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+
+      <p class="footer-copy">© 2026 Mon Ami Sweets. Только натуральные ингредиенты.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр фотографии торта">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Закрыть просмотр">✕</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Предыдущее фото">‹</button>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Следующее фото">›</button>
+
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+
+      <div class="lightbox-info">
+        <span class="lightbox-tag" id="lightboxTag"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+        <div class="lightbox-meta" id="lightboxMeta"></div>
+        <button type="button" class="btn btn-primary btn-full" id="lightboxOrderBtn">
+          Хочу похожий десерт
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Mobile Quick-Action Dock -->
+  <nav class="mobile-dock" id="mobileDock" aria-label="Быстрые действия">
+    <a href="#winter" class="dock-btn">
+      <span class="dock-ico" aria-hidden="true">❄️</span>
+      <span>Новый год</span>
+    </a>
+    <a href="#prices" class="dock-btn">
+      <span class="dock-ico" aria-hidden="true">✦</span>
+      <span>Прайс</span>
+    </a>
+    <a href="#order" class="dock-btn dock-btn-primary">
+      <span class="dock-ico" aria-hidden="true">🎂</span>
+      <span>Заказать</span>
+    </a>
+    <a href="tel:+79064329870" class="dock-btn">
+      <span class="dock-ico" aria-hidden="true">📞</span>
+      <span>Позвонить</span>
+    </a>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

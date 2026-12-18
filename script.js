@@ -1399,6 +1399,10 @@ function renderFillings(filter) {
 
   grid.querySelectorAll("[data-select-filling]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      const categorySelect = document.getElementById("orderCategory");
+      if (categorySelect && categorySelect.value === WINTER_CATEGORY) {
+        categorySelect.value = "Бисквитный торт (мин. декор)";
+      }
       const fillingSelect = document.getElementById("orderFilling");
       const targetVal = btn.dataset.selectFilling;
       if ([...fillingSelect.options].some((o) => o.value === targetVal)) {
@@ -1485,6 +1489,10 @@ function initPriceRows() {
         selectWeightPill(note.includes("медовые торты") ? "1 кг (5–6 гостей)" : "Набор / рулет");
       } else if (selectedWeight.includes("Набор") || selectedWeight.includes("Бенто")) {
         selectWeightPill("2 кг (10–12 гостей)");
+      }
+
+      if (cat === WINTER_CATEGORY && note) {
+        selectWinterDessertByMatch(note);
       }
 
       if (note) {
@@ -1582,12 +1590,73 @@ function showLightboxSlide(index) {
 }
 
 /* ---------- Order Constructor ---------- */
+const WINTER_CATEGORY = "Новогодняя коллекция / Подарочный набор";
+
+function selectWinterDessertByMatch(idOrText) {
+  const winterSelect = document.getElementById("orderWinterDessert");
+  if (!winterSelect || !idOrText) return;
+  const options = [...winterSelect.options];
+  const byId = options.find((opt) => opt.dataset.itemId === idOrText);
+  if (byId) {
+    winterSelect.value = byId.value;
+    return;
+  }
+  const needle = idOrText.toLowerCase();
+  const matchRules = [
+    ["картошка", "winter-kartoshka"],
+    ["круглый", "winter-hatboxes-retro"],
+    ["медов", "winter-honey-cakes"],
+    ["ёлочк", "winter-honey-cakes"],
+    ["штоллен", "winter-stollen"],
+    ["кекс", "winter-gift-boxes"],
+    ["мадлен", "winter-gift-boxes"],
+    ["макаронс", "winter-macarons-snowman"]
+  ];
+  for (const [kw, itemId] of matchRules) {
+    if (needle.includes(kw)) {
+      const matched = options.find((opt) => opt.dataset.itemId === itemId);
+      if (matched) {
+        winterSelect.value = matched.value;
+        return;
+      }
+    }
+  }
+}
+
+function getSelectedWinterOption() {
+  const winterSelect = document.getElementById("orderWinterDessert");
+  if (!winterSelect) return null;
+  return winterSelect.selectedOptions[0] || winterSelect.options[0] || null;
+}
+
+function syncCategoryOrderFields(category) {
+  const isWinter = category === WINTER_CATEGORY;
+  const fillingGroup = document.getElementById("fillingGroup");
+  const winterGroup = document.getElementById("winterDessertGroup");
+  const sumFillingLabel = document.getElementById("sumFillingLabel");
+  const winterPriceHint = document.getElementById("winterDessertPriceHint");
+
+  if (fillingGroup) fillingGroup.hidden = isWinter;
+  if (winterGroup) winterGroup.hidden = !isWinter;
+  if (sumFillingLabel) {
+    sumFillingLabel.textContent = isWinter ? "Новогодний десерт" : "Начинка";
+  }
+
+  if (isWinter && winterPriceHint) {
+    const opt = getSelectedWinterOption();
+    const priceText = opt?.dataset.price || "По прайсу";
+    winterPriceHint.innerHTML = `Прайс: <strong>${priceText}</strong>`;
+  }
+}
+
 function initOrderConstructor() {
   const form = document.getElementById("orderForm");
   const dateInput = document.getElementById("orderDate");
   const copyBtn = document.getElementById("copyOrderBtn");
   const maxSubmitBtn = document.getElementById("maxSubmit");
   const maxContactCard = document.getElementById("maxContactCard");
+  const categorySelect = document.getElementById("orderCategory");
+  const winterSelect = document.getElementById("orderWinterDessert");
 
   const today = new Date();
   const isoToday = today.toISOString().split("T")[0];
@@ -1599,6 +1668,32 @@ function initOrderConstructor() {
       updateOrderSummary();
     });
   });
+
+  if (categorySelect) {
+    categorySelect.addEventListener("change", () => {
+      if (categorySelect.value === WINTER_CATEGORY) {
+        const opt = getSelectedWinterOption();
+        if (opt && opt.dataset.itemId === "winter-honey-cakes") {
+          selectWeightPill("1 кг (5–6 гостей)");
+        } else {
+          selectWeightPill("Набор / рулет");
+        }
+      }
+      updateOrderSummary();
+    });
+  }
+
+  if (winterSelect) {
+    winterSelect.addEventListener("change", () => {
+      const opt = getSelectedWinterOption();
+      if (opt && opt.dataset.itemId === "winter-honey-cakes") {
+        selectWeightPill("1 кг (5–6 гостей)");
+      } else {
+        selectWeightPill("Набор / рулет");
+      }
+      updateOrderSummary();
+    });
+  }
 
   form.addEventListener("input", updateOrderSummary);
   form.addEventListener("change", updateOrderSummary);
@@ -1622,6 +1717,10 @@ function initOrderConstructor() {
     });
   }
 
+  if (categorySelect && categorySelect.value === WINTER_CATEGORY) {
+    selectWeightPill("Набор / рулет");
+  }
+
   updateOrderSummary();
 }
 
@@ -1639,6 +1738,9 @@ function selectWeightPill(weightValue) {
 function prefillOrderFromItem(item) {
   document.getElementById("orderCategory").value = item.orderCategory;
   document.getElementById("orderReference").value = item.title;
+  if (item.orderCategory === WINTER_CATEGORY) {
+    selectWinterDessertByMatch(item.id || item.title);
+  }
   if (item.defaultWeight) {
     selectWeightPill(item.defaultWeight);
   }
@@ -1656,7 +1758,9 @@ function formatDateRu(isoDate) {
 
 function buildOrderMessage() {
   const category = document.getElementById("orderCategory").value;
+  const isWinter = category === WINTER_CATEGORY;
   const filling = document.getElementById("orderFilling").value;
+  const winterOpt = getSelectedWinterOption();
   const dateVal = formatDateRu(document.getElementById("orderDate").value);
   const reference = document.getElementById("orderReference").value.trim();
   const name = document.getElementById("orderName").value.trim();
@@ -1666,8 +1770,10 @@ function buildOrderMessage() {
   const lines = [
     "Здравствуйте, Екатерина! Хочу оформить заказ в Mon Ami Sweets:",
     `• Категория: ${category}`,
+    isWinter && winterOpt
+      ? `• Новогодний десерт: ${winterOpt.value} (${winterOpt.dataset.price})`
+      : `• Начинка: ${filling}`,
     `• Вес / формат: ${selectedWeight}`,
-    `• Начинка: ${filling}`,
     `• Дата праздника: ${dateVal}`,
     `• Получение: ${delivery}`
   ];
@@ -1683,15 +1789,14 @@ function formatRub(amount) {
   return `${Math.round(amount).toLocaleString("ru-RU")} ₽`;
 }
 
-function estimateOrderPrice(category, weightLabel, reference = "") {
-  const refLower = reference.toLowerCase();
-  if (refLower.includes("картошка")) return "3 шт — 1 300 ₽ • 5 шт — 2 000 ₽";
-  if (refLower.includes("круглый новогодний бокс")) return "2 300 ₽";
-  if (refLower.includes("новогодние медовые торты")) return "1 кг — 3 300 ₽ • 1,5 кг — 4 600 ₽";
-  if (refLower.includes("штоллен")) return "2 400 ₽";
-  if (refLower.includes("кекс, карамель и мадлен")) return "1 200 ₽";
-  if (refLower.includes("новогодние фигурные макаронс")) return "3 шт — 900 ₽";
-  if (category === "Новогодняя коллекция / Подарочный набор") return "900 – 4 600 ₽ (по прайсу)";
+function estimateOrderPrice(category, weightLabel) {
+  if (category === WINTER_CATEGORY) {
+    const winterOpt = getSelectedWinterOption();
+    if (winterOpt && winterOpt.dataset.price) {
+      return winterOpt.dataset.price;
+    }
+    return "900 – 4 600 ₽ (по прайсу)";
+  }
   if (category === "Бенто-торт") return "1 500 – 1 800 ₽";
   if (category === "Меренговый рулет") return "2 000 ₽ / кг";
   if (category === "Макаронс / Подарочный набор") return "190 ₽ / шт (от 6 шт — от 1 140 ₽)";
@@ -1724,14 +1829,18 @@ function estimateOrderPrice(category, weightLabel, reference = "") {
 
 function updateOrderSummary() {
   const category = document.getElementById("orderCategory").value;
+  const isWinter = category === WINTER_CATEGORY;
   const filling = document.getElementById("orderFilling").value;
+  const winterOpt = getSelectedWinterOption();
   const dateVal = formatDateRu(document.getElementById("orderDate").value);
   const reference = document.getElementById("orderReference").value.trim();
   const delivery = document.getElementById("orderDelivery").value;
 
+  syncCategoryOrderFields(category);
+
   document.getElementById("sumCategory").textContent = category;
   document.getElementById("sumWeight").textContent = selectedWeight;
-  document.getElementById("sumFilling").textContent = filling;
+  document.getElementById("sumFilling").textContent = isWinter && winterOpt ? winterOpt.value : filling;
   document.getElementById("sumDate").textContent = dateVal;
   document.getElementById("sumDelivery").textContent = delivery;
 

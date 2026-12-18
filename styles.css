@@ -1844,6 +1844,29 @@ button {
   color: var(--ink-muted);
 }
 
+.winter-dessert-price {
+  color: var(--ink-soft);
+}
+
+.winter-dessert-price strong {
+  color: var(--berry);
+  font-weight: 600;
+}
+
+.decor-price-hint {
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--gold-soft);
+  border: 1px solid rgba(184, 149, 90, 0.32);
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.form-group[hidden] {
+  display: none;
+}
+
 .summary-card {
   height: 100%;
   display: flex;

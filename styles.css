@@ -1863,7 +1863,8 @@ button {
   font-weight: 500;
 }
 
-.form-group[hidden] {
+.form-group[hidden],
+.summary-list > div[hidden] {
   display: none;
 }
 

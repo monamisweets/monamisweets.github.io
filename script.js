@@ -1591,6 +1591,18 @@ function showLightboxSlide(index) {
 
 /* ---------- Order Constructor ---------- */
 const WINTER_CATEGORY = "Новогодняя коллекция / Подарочный набор";
+const CAKE_CATEGORIES = new Set([
+  "Бисквитный торт (мин. декор)",
+  "Бисквитный торт (сложный декор / ганаш)",
+  "Торт-цифра / буква / форма",
+  "Свадебный / ярусный торт (от 3 ярусов)",
+  "Муссовый торт",
+  "Бенто-торт"
+]);
+
+function isCakeCategory(category) {
+  return CAKE_CATEGORIES.has(category);
+}
 
 function selectWinterDessertByMatch(idOrText) {
   const winterSelect = document.getElementById("orderWinterDessert");
@@ -1631,13 +1643,18 @@ function getSelectedWinterOption() {
 
 function syncCategoryOrderFields(category) {
   const isWinter = category === WINTER_CATEGORY;
+  const showWeight = isCakeCategory(category);
   const fillingGroup = document.getElementById("fillingGroup");
   const winterGroup = document.getElementById("winterDessertGroup");
+  const weightGroup = document.getElementById("weightGroup");
+  const sumWeightRow = document.getElementById("sumWeightRow");
   const sumFillingLabel = document.getElementById("sumFillingLabel");
   const winterPriceHint = document.getElementById("winterDessertPriceHint");
 
   if (fillingGroup) fillingGroup.hidden = isWinter;
   if (winterGroup) winterGroup.hidden = !isWinter;
+  if (weightGroup) weightGroup.hidden = !showWeight;
+  if (sumWeightRow) sumWeightRow.hidden = !showWeight;
   if (sumFillingLabel) {
     sumFillingLabel.textContent = isWinter ? "Новогодний десерт" : "Начинка";
   }
@@ -1671,13 +1688,13 @@ function initOrderConstructor() {
 
   if (categorySelect) {
     categorySelect.addEventListener("change", () => {
-      if (categorySelect.value === WINTER_CATEGORY) {
-        const opt = getSelectedWinterOption();
-        if (opt && opt.dataset.itemId === "winter-honey-cakes") {
-          selectWeightPill("1 кг (5–6 гостей)");
-        } else {
-          selectWeightPill("Набор / рулет");
-        }
+      const cat = categorySelect.value;
+      if (cat === "Бенто-торт") {
+        selectWeightPill("Бенто (~0.5 кг, 1–3 гостя)");
+      } else if (cat.includes("от 3 ярусов")) {
+        selectWeightPill("6–14 кг (свадебный / ярусный)");
+      } else if (isCakeCategory(cat) && (selectedWeight.includes("Набор") || selectedWeight.includes("Бенто"))) {
+        selectWeightPill("2 кг (10–12 гостей)");
       }
       updateOrderSummary();
     });
@@ -1685,12 +1702,6 @@ function initOrderConstructor() {
 
   if (winterSelect) {
     winterSelect.addEventListener("change", () => {
-      const opt = getSelectedWinterOption();
-      if (opt && opt.dataset.itemId === "winter-honey-cakes") {
-        selectWeightPill("1 кг (5–6 гостей)");
-      } else {
-        selectWeightPill("Набор / рулет");
-      }
       updateOrderSummary();
     });
   }
@@ -1717,10 +1728,6 @@ function initOrderConstructor() {
     });
   }
 
-  if (categorySelect && categorySelect.value === WINTER_CATEGORY) {
-    selectWeightPill("Набор / рулет");
-  }
-
   updateOrderSummary();
 }
 
@@ -1741,7 +1748,7 @@ function prefillOrderFromItem(item) {
   if (item.orderCategory === WINTER_CATEGORY) {
     selectWinterDessertByMatch(item.id || item.title);
   }
-  if (item.defaultWeight) {
+  if (isCakeCategory(item.orderCategory) && item.defaultWeight) {
     selectWeightPill(item.defaultWeight);
   }
   updateOrderSummary();
@@ -1759,6 +1766,7 @@ function formatDateRu(isoDate) {
 function buildOrderMessage() {
   const category = document.getElementById("orderCategory").value;
   const isWinter = category === WINTER_CATEGORY;
+  const showWeight = isCakeCategory(category);
   const filling = document.getElementById("orderFilling").value;
   const winterOpt = getSelectedWinterOption();
   const dateVal = formatDateRu(document.getElementById("orderDate").value);
@@ -1772,11 +1780,14 @@ function buildOrderMessage() {
     `• Категория: ${category}`,
     isWinter && winterOpt
       ? `• Новогодний десерт: ${winterOpt.value} (${winterOpt.dataset.price})`
-      : `• Начинка: ${filling}`,
-    `• Вес / формат: ${selectedWeight}`,
-    `• Дата праздника: ${dateVal}`,
-    `• Получение: ${delivery}`
+      : `• Начинка: ${filling}`
   ];
+
+  if (showWeight) {
+    lines.push(`• Вес / формат: ${selectedWeight}`);
+  }
+  lines.push(`• Дата праздника: ${dateVal}`);
+  lines.push(`• Получение: ${delivery}`);
 
   if (reference) lines.push(`• Понравившийся десерт (референс): ${reference}`);
   if (notes) lines.push(`• Пожелания по декору: ${notes}`);

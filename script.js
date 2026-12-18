@@ -1478,12 +1478,13 @@ function initPriceRows() {
 
       if (cat === "Бенто-торт") {
         selectWeightPill("Бенто (~0.5 кг, 1–3 гостя)");
+      } else if (cat === "Меренговый рулет") {
+        selectWeightPill("1 кг (5–6 гостей)");
       } else if (cat.includes("от 3 ярусов")) {
         selectWeightPill("6–14 кг (свадебный / ярусный)");
       } else if (
         cat.includes("Штучные") ||
         cat.includes("Макаронс") ||
-        cat.includes("рулет") ||
         cat.includes("Новогодняя коллекция")
       ) {
         selectWeightPill(note.includes("медовые торты") ? "1 кг (5–6 гостей)" : "Набор / рулет");
@@ -1597,7 +1598,8 @@ const CAKE_CATEGORIES = new Set([
   "Торт-цифра / буква / форма",
   "Свадебный / ярусный торт (от 3 ярусов)",
   "Муссовый торт",
-  "Бенто-торт"
+  "Бенто-торт",
+  "Меренговый рулет"
 ]);
 
 function isCakeCategory(category) {
@@ -1691,6 +1693,8 @@ function initOrderConstructor() {
       const cat = categorySelect.value;
       if (cat === "Бенто-торт") {
         selectWeightPill("Бенто (~0.5 кг, 1–3 гостя)");
+      } else if (cat === "Меренговый рулет") {
+        selectWeightPill("1 кг (5–6 гостей)");
       } else if (cat.includes("от 3 ярусов")) {
         selectWeightPill("6–14 кг (свадебный / ярусный)");
       } else if (isCakeCategory(cat) && (selectedWeight.includes("Набор") || selectedWeight.includes("Бенто"))) {
@@ -1809,7 +1813,6 @@ function estimateOrderPrice(category, weightLabel) {
     return "900 – 4 600 ₽ (по прайсу)";
   }
   if (category === "Бенто-торт") return "1 500 – 1 800 ₽";
-  if (category === "Меренговый рулет") return "2 000 ₽ / кг";
   if (category === "Макаронс / Подарочный набор") return "190 ₽ / шт (от 6 шт — от 1 140 ₽)";
   if (category === "Штучные сладости (от 6 шт)") return "70 – 450 ₽ / шт (заказ от 6 шт)";
 
@@ -1818,7 +1821,8 @@ function estimateOrderPrice(category, weightLabel) {
     "Бисквитный торт (сложный декор / ганаш)": 2900,
     "Торт-цифра / буква / форма": 2900,
     "Свадебный / ярусный торт (от 3 ярусов)": 3200,
-    "Муссовый торт": 4000
+    "Муссовый торт": 4000,
+    "Меренговый рулет": 2000
   };
   const rate = rateMap[category];
   if (!rate) return "По прайсу";

@@ -48,6 +48,9 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 20px);
+  overflow-x: clip;
+  max-width: 100%;
+  overscroll-behavior-x: none;
 }
 
 body {
@@ -58,7 +61,17 @@ body {
   color: var(--ink);
   background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+main,
+.site-header,
+.site-footer {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 img {
@@ -461,6 +474,8 @@ button {
 /* ---------- Hero ---------- */
 .hero {
   padding: 46px 0 64px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .hero-grid {
@@ -468,6 +483,10 @@ button {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
   gap: 54px;
+}
+
+.hero-grid > * {
+  min-width: 0;
 }
 
 .eyebrow {
@@ -754,6 +773,8 @@ button {
 /* ---------- Sections ---------- */
 .section {
   padding: 84px 0;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .section-tinted {
@@ -797,6 +818,7 @@ button {
 
 .winter-banner {
   position: relative;
+  overflow: hidden;
   padding: 32px 34px;
   border-radius: var(--radius-lg);
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 239, 231, 0.9) 100%);
@@ -1718,6 +1740,16 @@ button {
   background: var(--surface);
   border: 1px solid rgba(184, 149, 90, 0.3);
   box-shadow: var(--shadow-lg);
+  max-width: 100%;
+}
+
+.order-shell > *,
+.order-form-col,
+.order-summary-col,
+.about-grid > *,
+.price-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .order-subtitle {
@@ -1729,6 +1761,7 @@ button {
 .order-form {
   display: grid;
   gap: 18px;
+  min-width: 0;
 }
 
 .form-row {
@@ -1741,6 +1774,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .form-group label {
@@ -1753,12 +1788,18 @@ button {
 .form-group select,
 .form-group textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--surface-soft);
   font-size: 14.5px;
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group select {
+  text-overflow: ellipsis;
 }
 
 .form-group input:focus,
@@ -1856,6 +1897,7 @@ button {
   display: flex;
   justify-content: space-between;
   gap: 12px;
+  min-width: 0;
   font-size: 13.5px;
   padding-bottom: 10px;
   border-bottom: 1px dashed var(--border);
@@ -1868,9 +1910,11 @@ button {
 
 .summary-list dd {
   margin: 0;
+  min-width: 0;
   text-align: right;
   font-weight: 600;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .summary-note {
@@ -2394,7 +2438,7 @@ a.contact-card:hover {
   .order-shell,
   .price-grid,
   .price-list-two-col {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero {
@@ -2403,8 +2447,13 @@ a.contact-card:hover {
 
   .hero-visual {
     max-width: 520px;
+    width: 100%;
     margin-inline: auto;
     padding: 0 0 24px 16px;
+  }
+
+  .sparkle-2 {
+    right: 6px;
   }
 
   .hero-badge {
@@ -2447,17 +2496,38 @@ a.contact-card:hover {
     padding-bottom: 78px;
   }
 
+  .header-inner {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
   .brand-emblem {
     width: 38px;
     height: 38px;
   }
 
+  .brand-text {
+    min-width: 0;
+  }
+
   .brand-name {
-    font-size: 19px;
+    font-size: clamp(15px, 4.3vw, 19px);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
   }
 
   .brand-sub {
     font-size: 9px;
+  }
+
+  .header-actions {
+    gap: 8px;
+    flex-shrink: 0;
   }
 
   .header-phone {
@@ -2465,8 +2535,8 @@ a.contact-card:hover {
   }
 
   .header-order-btn {
-    padding: 8px 14px;
-    font-size: 12.5px;
+    padding: 7px 11px;
+    font-size: 12px;
   }
 
   .menu-toggle {
@@ -2508,8 +2578,9 @@ a.contact-card:hover {
   }
 
   .hero-cta .btn {
-    padding: 12px 12px;
-    font-size: 13px;
+    min-width: 0;
+    padding: 12px 10px;
+    font-size: 12.5px;
     white-space: nowrap;
   }
 
@@ -2523,6 +2594,10 @@ a.contact-card:hover {
     padding-top: 14px;
   }
 
+  .stat-item {
+    min-width: 0;
+  }
+
   .stat-item dt {
     font-size: 20px;
   }
@@ -2530,10 +2605,12 @@ a.contact-card:hover {
   .stat-item dd {
     font-size: 10.5px;
     line-height: 1.2;
+    overflow-wrap: anywhere;
   }
 
   .hero-visual {
     max-width: 360px;
+    width: 100%;
     padding: 0 0 18px 10px;
   }
 
@@ -2543,7 +2620,7 @@ a.contact-card:hover {
 
   .hero-float-card {
     width: 112px;
-    left: -4px;
+    left: 0;
   }
 
   .hero-float-card figcaption {
@@ -2612,6 +2689,7 @@ a.contact-card:hover {
   .filter-bar {
     flex-wrap: nowrap;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     gap: 8px;
     margin-bottom: 18px;
     padding-bottom: 4px;
@@ -2648,10 +2726,12 @@ a.contact-card:hover {
   .winter-highlights {
     flex-wrap: nowrap;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
+    max-width: 100%;
     gap: 6px;
     scrollbar-width: none;
-    margin-inline: -4px;
-    padding-inline: 4px;
+    margin-inline: 0;
+    padding-inline: 0;
   }
 
   .winter-highlights::-webkit-scrollbar {
@@ -2671,6 +2751,7 @@ a.contact-card:hover {
   .winter-grid {
     display: flex;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     gap: 12px;
     scroll-snap-type: none;
     padding: 2px 12px 10px;
@@ -2788,6 +2869,7 @@ a.contact-card:hover {
   .fillings-grid {
     display: flex;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     gap: 12px;
     scroll-snap-type: none;
     padding: 2px 12px 10px;
@@ -2837,6 +2919,9 @@ a.contact-card:hover {
 
   .price-card {
     display: none;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
     padding: 18px 16px;
     border-radius: var(--radius-md);
   }
@@ -2876,6 +2961,7 @@ a.contact-card:hover {
   .formats-grid {
     display: flex;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     gap: 12px;
     scroll-snap-type: none;
     padding: 2px 12px 10px;
@@ -2886,6 +2972,15 @@ a.contact-card:hover {
   }
 
   @media (pointer: coarse) {
+    .winter-grid,
+    .fillings-grid,
+    .formats-grid,
+    .filter-bar,
+    .winter-highlights,
+    .weight-pills {
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+
     .winter-grid,
     .fillings-grid,
     .formats-grid {
@@ -2999,13 +3094,15 @@ a.contact-card:hover {
   }
 
   .form-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
   .weight-pills {
     flex-wrap: nowrap;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
+    max-width: 100%;
     scrollbar-width: none;
     padding-bottom: 2px;
   }

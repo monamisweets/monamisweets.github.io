@@ -64,7 +64,6 @@ body {
   overflow-x: clip;
   max-width: 100%;
   overscroll-behavior-x: none;
-  touch-action: pan-y pinch-zoom;
 }
 
 main,
@@ -2773,9 +2772,8 @@ a.contact-card:hover {
   }
 
   .winter-grid .cake-card {
-    flex: 0 0 74vw;
-    max-width: 270px;
-    scroll-snap-align: start;
+    flex: 0 0 68vw;
+    max-width: 252px;
   }
 
   .winter-grid .cake-media {
@@ -2884,9 +2882,8 @@ a.contact-card:hover {
   }
 
   .fillings-grid .filling-card {
-    flex: 0 0 78vw;
-    max-width: 285px;
-    scroll-snap-align: start;
+    flex: 0 0 72vw;
+    max-width: 262px;
     padding: 16px;
   }
 
@@ -2978,13 +2975,13 @@ a.contact-card:hover {
     .filter-bar,
     .winter-highlights,
     .weight-pills {
-      touch-action: pan-x pan-y pinch-zoom;
+      touch-action: pan-x pan-y;
     }
 
     .winter-grid,
     .fillings-grid,
     .formats-grid {
-      scroll-snap-type: x proximity;
+      scroll-snap-type: none;
       cursor: auto;
     }
   }
@@ -2994,9 +2991,8 @@ a.contact-card:hover {
   }
 
   .formats-grid .format-card {
-    flex: 0 0 80vw;
-    max-width: 295px;
-    scroll-snap-align: start;
+    flex: 0 0 74vw;
+    max-width: 270px;
     padding: 18px 16px;
   }
 

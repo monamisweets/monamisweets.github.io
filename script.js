@@ -1769,6 +1769,38 @@ function initHorizontalWheelScroll() {
   const scrollers = document.querySelectorAll(selectors.join(", "));
 
   scrollers.forEach((el) => {
+    const isCardCarousel = el.matches(".winter-grid, .fillings-grid, .formats-grid");
+    const wheelMultiplier = isCardCarousel ? 3.2 : 2.5;
+    const dragMultiplier = isCardCarousel ? 1.85 : 1.5;
+
+    let wheelTarget = el.scrollLeft;
+    let wheelRaf = null;
+    let coastRaf = null;
+
+    const stopAnimations = () => {
+      if (wheelRaf) {
+        cancelAnimationFrame(wheelRaf);
+        wheelRaf = null;
+      }
+      if (coastRaf) {
+        cancelAnimationFrame(coastRaf);
+        coastRaf = null;
+      }
+    };
+
+    const animateWheel = () => {
+      const diff = wheelTarget - el.scrollLeft;
+      if (Math.abs(diff) < 0.75) {
+        el.scrollLeft = wheelTarget;
+        wheelRaf = null;
+        return;
+      }
+      el.scrollLeft += diff * 0.28;
+      wheelRaf = requestAnimationFrame(animateWheel);
+    };
+
+    el.addEventListener("touchstart", stopAnimations, { passive: true });
+
     el.addEventListener(
       "wheel",
       (event) => {
@@ -1782,32 +1814,48 @@ function initHorizontalWheelScroll() {
         if (Math.abs(delta) <= Math.abs(event.deltaX)) return;
 
         const scrollingRight = delta > 0;
-        const atStart = el.scrollLeft <= 1;
-        const atEnd = el.scrollLeft >= maxScrollLeft - 1;
+        const currentPos = wheelRaf ? wheelTarget : el.scrollLeft;
+        const atStart = currentPos <= 1;
+        const atEnd = currentPos >= maxScrollLeft - 1;
 
         if ((scrollingRight && atEnd) || (!scrollingRight && atStart)) {
           return;
         }
 
         event.preventDefault();
-        el.scrollLeft += delta * 1.6;
+        if (coastRaf) {
+          cancelAnimationFrame(coastRaf);
+          coastRaf = null;
+        }
+        if (!wheelRaf) {
+          wheelTarget = el.scrollLeft;
+        }
+        wheelTarget = Math.max(0, Math.min(maxScrollLeft, wheelTarget + delta * wheelMultiplier));
+        if (!wheelRaf) {
+          wheelRaf = requestAnimationFrame(animateWheel);
+        }
       },
       { passive: false }
     );
 
-    // Also allow click-and-drag scrolling with a mouse on PC
+    // Responsive click-and-drag scrolling with momentum on PC
     let isDown = false;
     let startX = 0;
     let startScroll = 0;
+    let lastX = 0;
+    let velocity = 0;
     let moved = false;
 
     el.addEventListener("mousedown", (e) => {
       if (e.button !== 0) return;
       if (el.scrollWidth <= el.clientWidth + 2) return;
       if (e.target.closest("button, a, input, select")) return;
+      stopAnimations();
       isDown = true;
       moved = false;
       startX = e.pageX;
+      lastX = e.pageX;
+      velocity = 0;
       startScroll = el.scrollLeft;
       el.classList.add("is-dragging");
     });
@@ -1815,14 +1863,30 @@ function initHorizontalWheelScroll() {
     window.addEventListener("mousemove", (e) => {
       if (!isDown) return;
       const dx = e.pageX - startX;
+      const stepDx = e.pageX - lastX;
+      lastX = e.pageX;
+      velocity = -stepDx * dragMultiplier;
       if (Math.abs(dx) > 5) moved = true;
-      el.scrollLeft = startScroll - dx;
+      el.scrollLeft = startScroll - dx * dragMultiplier;
     });
 
     window.addEventListener("mouseup", () => {
       if (!isDown) return;
       isDown = false;
       el.classList.remove("is-dragging");
+
+      if (Math.abs(velocity) > 2) {
+        const coast = () => {
+          el.scrollLeft += velocity;
+          velocity *= 0.92;
+          if (Math.abs(velocity) > 0.6) {
+            coastRaf = requestAnimationFrame(coast);
+          } else {
+            coastRaf = null;
+          }
+        };
+        coastRaf = requestAnimationFrame(coast);
+      }
     });
 
     el.addEventListener(

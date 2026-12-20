@@ -767,7 +767,7 @@ button {
   color: var(--ink-soft);
 }
 
-.winter-grid {
+.catalog-grid.winter-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
@@ -2358,7 +2358,7 @@ a.contact-card:hover {
     font-size: 25px;
   }
 
-  .winter-grid {
+  .catalog-grid.winter-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2669,7 +2669,7 @@ a.contact-card:hover {
     display: flex;
   }
 
-  .winter-grid {
+  .catalog-grid.winter-grid {
     display: flex;
     overflow-x: auto;
     overscroll-behavior-x: contain;

@@ -773,42 +773,69 @@ button {
 }
 
 .winter-grid .cake-card:nth-child(1) {
-  grid-column: span 7;
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
 }
 
 .winter-grid .cake-card:nth-child(1) .cake-media {
-  aspect-ratio: auto;
-  min-height: 100%;
+  aspect-ratio: 4 / 4.2;
+  height: 100%;
 }
 
-.winter-grid .cake-card:nth-child(2) {
-  grid-column: span 5;
+.winter-grid .cake-card:nth-child(1) .cake-body {
+  padding: 30px 34px;
 }
 
+.winter-grid .cake-card:nth-child(1) .cake-title {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.winter-grid .cake-card:nth-child(1) .cake-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+.winter-grid .cake-card:nth-child(1) .cake-weight {
+  font-size: 14px;
+}
+
+.winter-grid .cake-card:nth-child(2),
 .winter-grid .cake-card:nth-child(3) {
-  grid-column: span 5;
-}
-
-.winter-grid .cake-card:nth-child(4) {
-  grid-column: span 7;
+  grid-column: span 6;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 235px) minmax(0, 1fr);
 }
 
-.winter-grid .cake-card:nth-child(4) .cake-media {
+.winter-grid .cake-card:nth-child(2) .cake-media,
+.winter-grid .cake-card:nth-child(3) .cake-media {
   aspect-ratio: auto;
-  min-height: 100%;
+  height: 100%;
+  min-height: 290px;
 }
 
+.winter-grid .cake-card:nth-child(2) .cake-body,
+.winter-grid .cake-card:nth-child(3) .cake-body {
+  padding: 20px 22px;
+}
+
+.winter-grid .cake-card:nth-child(4),
 .winter-grid .cake-card:nth-child(5),
 .winter-grid .cake-card:nth-child(6) {
-  grid-column: span 6;
+  grid-column: span 4;
+}
+
+.winter-grid .cake-card:nth-child(4) .cake-media,
+.winter-grid .cake-card:nth-child(5) .cake-media,
+.winter-grid .cake-card:nth-child(6) .cake-media {
+  aspect-ratio: 4 / 4.2;
 }
 
 .winter-grid .cake-badge {
-  background: rgba(34, 72, 60, 0.86);
+  background: var(--berry);
+  border-color: var(--berry);
   color: #ffffff;
 }
 
@@ -2347,6 +2374,22 @@ a.contact-card:hover {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .winter-grid .cake-card:nth-child(1) {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  }
+
+  .winter-grid .cake-card:nth-child(2),
+  .winter-grid .cake-card:nth-child(3) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .winter-grid .cake-card:nth-child(2) .cake-media,
+  .winter-grid .cake-card:nth-child(3) .cake-media {
+    aspect-ratio: 4 / 4.2;
+    min-height: 0;
+  }
+
   .steps-grid,
   .contact-cards,
   .contact-cards-5 {
@@ -2399,8 +2442,23 @@ a.contact-card:hover {
   }
 
   .winter-grid .cake-card:nth-child(n) .cake-media {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 4.3;
+    height: auto;
     min-height: 0;
+  }
+
+  .winter-grid .cake-card:nth-child(1) .cake-body {
+    padding: 16px 18px 18px;
+  }
+
+  .winter-grid .cake-card:nth-child(1) .cake-title {
+    font-size: 23px;
+    margin-bottom: 6px;
+  }
+
+  .winter-grid .cake-card:nth-child(1) .cake-desc {
+    font-size: 13.5px;
+    line-height: 1.5;
   }
 
   .hero {
@@ -2743,7 +2801,26 @@ a.contact-card:hover {
 
   .winter-grid .cake-card:nth-child(n) .cake-media {
     aspect-ratio: 4 / 4.2;
+    height: auto;
     min-height: 0;
+  }
+
+  .winter-grid .cake-card:nth-child(n) .cake-body {
+    padding: 10px 10px 11px;
+  }
+
+  .winter-grid .cake-card:nth-child(n) .cake-title {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .winter-grid .cake-card:nth-child(n) .cake-desc {
+    font-size: 12px;
+    line-height: 1.38;
+  }
+
+  .winter-grid .cake-card:nth-child(n) .cake-weight {
+    font-size: 11px;
   }
 
   .card-gallery-count {

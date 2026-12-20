@@ -1025,7 +1025,6 @@ function isMobileViewport() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initHeaderAndDrawer();
-  initWinterSnow();
   renderWinterCollection();
   initWinterToggle();
   updateFilterCounts();
@@ -1040,6 +1039,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initOrderConstructor();
   initHorizontalWheelScroll();
   initScrollReveal();
+  initMotionAndCounters();
 
   mobileMedia.addEventListener("change", () => {
     renderWinterCollection();
@@ -1090,27 +1090,27 @@ function initHeaderAndDrawer() {
   });
 }
 
-/* ---------- Festive Snow & Golden Sparkles ---------- */
-function initWinterSnow() {
-  const container = document.getElementById("winterSnow");
-  if (!container) return;
-  const glyphs = ["❄", "✦", "✧", "·", "❄", "✦"];
-  const count = isMobileViewport() ? 14 : 22;
-  const frag = document.createDocumentFragment();
-
-  for (let i = 0; i < count; i++) {
-    const el = document.createElement("span");
-    el.className = `snowflake${i % 2 === 0 ? " is-ice" : ""}`;
-    el.textContent = glyphs[i % glyphs.length];
-    el.style.left = `${((i * 19 + 7) % 96) + 2}%`;
-    el.style.fontSize = `${10 + (i % 4) * 3}px`;
-    el.style.setProperty("--dur", `${10 + (i % 6) * 2.4}s`);
-    el.style.setProperty("--delay", `-${(i * 1.7) % 14}s`);
-    el.style.setProperty("--drift", `${(i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 10)}px`);
-    frag.appendChild(el);
-  }
-
-  container.appendChild(frag);
+/* ---------- Image Loading Skeletons ---------- */
+function initImageSkeletons(root = document) {
+  root.querySelectorAll(".cake-media").forEach((media) => {
+    const img = media.querySelector("img");
+    if (!img) return;
+    if (img.complete && img.naturalWidth > 0) {
+      media.classList.remove("is-loading");
+      img.classList.remove("is-lazy-pending");
+      img.classList.add("is-loaded");
+      return;
+    }
+    media.classList.add("is-loading");
+    img.classList.add("is-lazy-pending");
+    const finish = () => {
+      media.classList.remove("is-loading");
+      img.classList.remove("is-lazy-pending");
+      img.classList.add("is-loaded");
+    };
+    img.addEventListener("load", finish, { once: true });
+    img.addEventListener("error", finish, { once: true });
+  });
 }
 
 /* ---------- Winter Collection Rendering (with in-card photo galleries) ---------- */
@@ -1230,6 +1230,8 @@ function renderWinterCollection() {
       if (item) prefillOrderFromItem(item);
     });
   });
+
+  initImageSkeletons(grid);
 }
 
 function initWinterToggle() {
@@ -1321,6 +1323,8 @@ function renderCatalog(filter) {
       if (item) prefillOrderFromItem(item);
     });
   });
+
+  initImageSkeletons(grid);
 }
 
 function initCatalogFilters() {
@@ -2027,24 +2031,94 @@ function initHorizontalWheelScroll() {
   });
 }
 
-/* ---------- Scroll Reveal ---------- */
+/* ---------- Scroll Reveal & Editorial Anime.js Motion ---------- */
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function initMotionAndCounters() {
+  if (prefersReducedMotion() || typeof window.anime !== "function") return;
+
+  const heroItems = document.querySelectorAll(".hero-stagger");
+  if (heroItems.length) {
+    window.anime({
+      targets: heroItems,
+      translateY: [16, 0],
+      opacity: [0, 1],
+      delay: window.anime.stagger(70),
+      duration: 650,
+      easing: "easeOutCubic"
+    });
+  }
+
+  const heroMedia = document.querySelectorAll(".hero-main-card, .hero-float-card, .hero-badge");
+  if (heroMedia.length) {
+    window.anime({
+      targets: heroMedia,
+      translateY: [18, 0],
+      opacity: [0, 1],
+      delay: window.anime.stagger(110, { start: 160 }),
+      duration: 740,
+      easing: "easeOutExpo"
+    });
+  }
+
+  document.querySelectorAll("[data-count-to]").forEach((el) => {
+    const target = Number(el.dataset.countTo);
+    const suffix = el.dataset.countSuffix || "";
+    if (!Number.isFinite(target)) return;
+    const state = { val: 0 };
+    window.anime({
+      targets: state,
+      val: target,
+      round: 1,
+      duration: 900,
+      delay: 260,
+      easing: "easeOutExpo",
+      update: () => {
+        el.textContent = `${state.val}${suffix}`;
+      }
+    });
+  });
+}
+
 function initScrollReveal() {
   const elements = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) {
+  if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
     elements.forEach((el) => el.classList.add("is-visible"));
     return;
   }
+
+  const useAnime = typeof window.anime === "function";
 
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+          const target = entry.target;
+          if (useAnime) {
+            target.style.transition = "none";
+            target.classList.add("is-visible");
+            window.anime({
+              targets: target,
+              translateY: [14, 0],
+              opacity: [0, 1],
+              duration: 580,
+              easing: "easeOutCubic",
+              complete: () => {
+                target.style.transform = "";
+                target.style.opacity = "";
+                target.style.transition = "";
+              }
+            });
+          } else {
+            target.classList.add("is-visible");
+          }
+          observer.unobserve(target);
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
   );
 
   elements.forEach((el) => observer.observe(el));

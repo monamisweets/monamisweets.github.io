@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261220d" />
+  <link rel="stylesheet" href="styles.css?v=20261222a" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -66,6 +66,8 @@
   </script>
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Перейти к основному содержанию</a>
+
   <!-- Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -128,7 +130,7 @@
     </div>
   </div>
 
-  <main>
+  <main id="mainContent">
     <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
@@ -890,7 +892,7 @@
                 <div class="form-group" id="fillingGroup">
                   <label for="orderFilling">Начинка</label>
                   <select id="orderFilling" name="filling">
-                    <option value="Посоветуйте начинку">Посоветуйте лучшую начинку</option>
+                    <option value="Посоветуйте начинку">Посоветуйте подходящую начинку</option>
                     <option value="Ваниль–клубника или клубника/банан">Ваниль–клубника или клубника/банан</option>
                     <option value="Шоколад–вишня или чёрная смородина">Шоколад–вишня или чёрная смородина</option>
                     <option value="Шоколад–банан–хрустящий слой">Шоколад–банан–хрустящий слой</option>
@@ -964,8 +966,8 @@
 
               <div class="form-row">
                 <div class="form-group">
-                  <label for="orderName">Ваше имя</label>
-                  <input type="text" id="orderName" name="name" placeholder="Как к вам обращаться?" />
+                  <label for="orderName">Ваше имя (необязательно)</label>
+                  <input type="text" id="orderName" name="name" autocomplete="given-name" placeholder="Как к вам обращаться?" />
                 </div>
 
                 <div class="form-group">
@@ -994,7 +996,7 @@
           <aside class="order-summary-col" aria-label="Сводка вашей заявки">
             <div class="summary-card">
               <div class="summary-head">
-                <img src="images/01-logo-mon-ami-sweets.png" alt="" width="40" height="40" />
+                <img src="images/01-logo-mon-ami-sweets.png" alt="" aria-hidden="true" width="40" height="40" />
                 <div>
                   <span class="summary-kicker">Ваша заявка</span>
                   <h3>MON AMI SWEETS</h3>
@@ -1037,9 +1039,17 @@
               </dl>
 
               <p class="summary-note">
-                Цена декора договорная. Точную стоимость с учётом выбранного десерта, начинки, веса и оформления
-                Екатерина подскажет после получения заявки.
+                Цена декора договорная. Итоговую стоимость (с учётом декора и доставки, если она нужна)
+                Екатерина согласует с вами до подтверждения заказа — без скрытых доплат.
               </p>
+
+              <label class="consent-check" id="consentCheckLabel">
+                <input type="checkbox" id="orderConsent" name="consent" />
+                <span>
+                  Согласен(на) с <a href="offer.html" target="_blank" rel="noopener noreferrer">условиями заказа и возврата</a> и
+                  <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки данных</a>
+                </span>
+              </label>
 
               <div class="summary-actions">
                 <a
@@ -1076,11 +1086,6 @@
                   Позвонить: +7 (906) 432-98-70
                 </a>
               </div>
-
-              <p class="summary-legal">
-                Отправляя заявку, вы соглашаетесь с <a href="offer.html">условиями заказа</a> и
-                <a href="privacy.html">политикой обработки данных</a>.
-              </p>
             </div>
           </aside>
         </div>
@@ -1170,14 +1175,16 @@
         <a href="#prices">Прайс</a>
         <a href="#formats">Форматы</a>
         <a href="#order">Заказать</a>
-        <a href="offer.html">Оферта и условия</a>
+        <a href="offer.html">Оферта и возврат</a>
         <a href="privacy.html">Политика данных</a>
+        <a href="privacy.html#cookies">Cookie</a>
+        <a href="privacy.html#deletion">Удаление данных</a>
         <a href="https://t.me/+79064329870" target="_blank" rel="noopener noreferrer">Telegram</a>
         <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" title="MAX: +7 (906) 432-98-70">MAX</a>
         <a href="https://wa.me/79064329870" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
 
-      <p class="footer-copy">© 2026 Mon Ami Sweets · Краснодар. Натуральные ингредиенты.</p>
+      <p class="footer-copy">© 2026 Mon Ami Sweets (Екатерина), г. Краснодар, центр · +7 (906) 432-98-70</p>
     </div>
   </footer>
 
@@ -1234,10 +1241,24 @@
     </a>
   </nav>
 
+  <!-- Cookie & Privacy Notice Banner -->
+  <aside class="cookie-banner" id="cookieBanner" role="region" aria-label="Уведомление о cookie" hidden>
+    <div class="cookie-banner-inner">
+      <p class="cookie-banner-text">
+        Мы не используем рекламные трекеры и сторонние аналитические cookie, только локальное хранилище браузера
+        для корректной работы сайта. Подробнее: <a href="privacy.html#cookies">политика cookie и данных</a>.
+      </p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="cookieEssentialBtn">Только необходимые</button>
+        <button type="button" class="btn btn-primary btn-sm" id="cookieAcceptBtn">Понятно</button>
+      </div>
+    </div>
+  </aside>
+
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
-  <script src="script.js?v=20261220a" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" crossorigin="anonymous" defer></script>
+  <script src="script.js?v=20261222a" defer></script>
 </body>
 </html>

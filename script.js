@@ -1040,6 +1040,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHorizontalWheelScroll();
   initScrollReveal();
   initMotionAndCounters();
+  initCookieBanner();
 
   mobileMedia.addEventListener("change", () => {
     renderWinterCollection();
@@ -1087,6 +1088,13 @@ function initHeaderAndDrawer() {
 
   drawer.querySelectorAll(".mobile-link").forEach((link) => {
     link.addEventListener("click", () => setDrawerOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+      setDrawerOpen(false);
+      toggle.focus();
+    }
   });
 }
 
@@ -1144,7 +1152,7 @@ function renderWinterCollection() {
     const hasGallery = photos.length > 1;
     return `
       <article class="cake-card" data-winter-card="${item.id}" style="--stagger: ${Math.min(idx, 5) * 45}ms">
-        <div class="cake-media" data-open-winter-lightbox="${item.id}">
+        <div class="cake-media" data-open-winter-lightbox="${item.id}" tabindex="0" role="button" aria-label="Открыть фото: ${escapeHtml(item.title)}">
           <img src="${photos[0]}" alt="${escapeHtml(item.title)}" loading="lazy" />
           <span class="cake-badge">${escapeHtml(item.categoryLabel)}</span>
           ${
@@ -1222,6 +1230,15 @@ function renderWinterCollection() {
       const startIndex = (itemStartOffset.get(itemId) || 0) + currentSlide;
       openLightbox(flatWinterSlides, startIndex);
     });
+
+    mediaEl.addEventListener("keydown", (e) => {
+      if (e.target !== mediaEl) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const startIndex = (itemStartOffset.get(itemId) || 0) + currentSlide;
+        openLightbox(flatWinterSlides, startIndex);
+      }
+    });
   });
 
   grid.querySelectorAll("[data-order-winter]").forEach((btn) => {
@@ -1280,7 +1297,7 @@ function renderCatalog(filter) {
     .map(
       (item, idx) => `
       <article class="cake-card" style="--stagger: ${Math.min(idx, 7) * 40}ms">
-        <div class="cake-media" data-open-lightbox="${idx}">
+        <div class="cake-media" data-open-lightbox="${idx}" tabindex="0" role="button" aria-label="Открыть фото: ${escapeHtml(item.title)}">
           <img src="${item.image}" alt="${escapeHtml(item.title)}" loading="lazy" />
           <span class="cake-badge">${escapeHtml(item.categoryLabel)}</span>
           <button type="button" class="cake-zoom-hint" aria-label="Увеличить фото ${escapeHtml(item.title)}">⤢</button>
@@ -1312,8 +1329,14 @@ function renderCatalog(filter) {
   }
 
   grid.querySelectorAll("[data-open-lightbox]").forEach((el) => {
-    el.addEventListener("click", () => {
-      openLightbox(visibleItems, Number(el.dataset.openLightbox));
+    const open = () => openLightbox(visibleItems, Number(el.dataset.openLightbox));
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", (e) => {
+      if (e.target !== el) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
     });
   });
 
@@ -1472,7 +1495,9 @@ function initPriceTabs() {
 /* ---------- Price List Row Clicks ---------- */
 function initPriceRows() {
   document.querySelectorAll("[data-price-select]").forEach((row) => {
-    row.addEventListener("click", () => {
+    row.setAttribute("tabindex", "0");
+    row.setAttribute("role", "button");
+    const selectRow = () => {
       const cat = row.dataset.priceSelect;
       const note = row.dataset.priceNote || "";
       const categorySelect = document.getElementById("orderCategory");
@@ -1507,6 +1532,13 @@ function initPriceRows() {
       updateOrderSummary();
       document.getElementById("order").scrollIntoView({ behavior: "smooth" });
       showToast(`Выбрано: ${note || cat}`);
+    };
+    row.addEventListener("click", selectRow);
+    row.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectRow();
+      }
     });
   });
 }
@@ -1564,13 +1596,18 @@ function initLightbox() {
   });
 }
 
+let lastFocusedBeforeLightbox = null;
+
 function openLightbox(items, index) {
+  lastFocusedBeforeLightbox = document.activeElement;
   lightboxItems = items;
   const lightbox = document.getElementById("lightbox");
   showLightboxSlide(index);
   lightbox.classList.add("is-open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  const closeBtn = lightbox.querySelector(".lightbox-close");
+  if (closeBtn) closeBtn.focus();
 }
 
 function closeLightbox() {
@@ -1578,6 +1615,9 @@ function closeLightbox() {
   lightbox.classList.remove("is-open");
   lightbox.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === "function") {
+    lastFocusedBeforeLightbox.focus();
+  }
 }
 
 function showLightboxSlide(index) {
@@ -1717,13 +1757,52 @@ function initOrderConstructor() {
   form.addEventListener("input", updateOrderSummary);
   form.addEventListener("change", updateOrderSummary);
 
-  copyBtn.addEventListener("click", async () => {
+  const tgSubmitBtn = document.getElementById("telegramSubmit");
+  const waSubmitBtn = document.getElementById("whatsappSubmit");
+  const consentCheckbox = document.getElementById("orderConsent");
+  const consentLabel = document.getElementById("consentCheckLabel");
+
+  const ensureConsent = (event) => {
+    if (!consentCheckbox || consentCheckbox.checked) {
+      if (consentLabel) consentLabel.classList.remove("is-error");
+      return true;
+    }
+    if (event) event.preventDefault();
+    if (consentLabel) consentLabel.classList.add("is-error");
+    consentCheckbox.focus();
+    showToast("Отметьте согласие с условиями заказа и политикой данных");
+    return false;
+  };
+
+  if (consentCheckbox) {
+    consentCheckbox.addEventListener("change", () => {
+      if (consentCheckbox.checked && consentLabel) {
+        consentLabel.classList.remove("is-error");
+      }
+    });
+  }
+
+  if (tgSubmitBtn) {
+    tgSubmitBtn.addEventListener("click", (event) => {
+      ensureConsent(event);
+    });
+  }
+
+  if (waSubmitBtn) {
+    waSubmitBtn.addEventListener("click", (event) => {
+      ensureConsent(event);
+    });
+  }
+
+  copyBtn.addEventListener("click", async (event) => {
+    if (!ensureConsent(event)) return;
     await copyTextWithFallback(buildOrderMessage());
     showToast("Текст заявки скопирован — можно вставить в MAX, Direct или Telegram");
   });
 
   if (maxSubmitBtn) {
-    maxSubmitBtn.addEventListener("click", async () => {
+    maxSubmitBtn.addEventListener("click", async (event) => {
+      if (!ensureConsent(event)) return;
       await copyTextWithFallback(buildOrderMessage());
       showToast("Заявка скопирована! Найдите +7 (906) 432-98-70 в MAX и вставьте текст");
     });
@@ -2122,6 +2201,38 @@ function initScrollReveal() {
   );
 
   elements.forEach((el) => observer.observe(el));
+}
+
+/* ---------- Cookie & Local Storage Notice Banner ---------- */
+function initCookieBanner() {
+  const banner = document.getElementById("cookieBanner");
+  const acceptBtn = document.getElementById("cookieAcceptBtn");
+  const essentialBtn = document.getElementById("cookieEssentialBtn");
+  if (!banner) return;
+
+  const storageKey = "monami_cookie_choice";
+  let saved = null;
+  try {
+    saved = window.localStorage.getItem(storageKey);
+  } catch {
+    saved = null;
+  }
+
+  if (!saved) {
+    banner.hidden = false;
+  }
+
+  const dismiss = (choice) => {
+    try {
+      window.localStorage.setItem(storageKey, choice);
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+    banner.hidden = true;
+  };
+
+  if (acceptBtn) acceptBtn.addEventListener("click", () => dismiss("accepted"));
+  if (essentialBtn) essentialBtn.addEventListener("click", () => dismiss("essential"));
 }
 
 /* ---------- Toast & Utils ---------- */

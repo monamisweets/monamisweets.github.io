@@ -10,15 +10,15 @@
   --surface: #fcfbf8;
   --surface-soft: #f5f1ea;
   --ink: #1e1a1b;
-  --ink-soft: #595254;
-  --ink-muted: #7f777a;
-  --border: rgba(30, 26, 27, 0.11);
-  --border-strong: rgba(30, 26, 27, 0.22);
+  --ink-soft: #474143;
+  --ink-muted: #5d5658;
+  --border: rgba(30, 26, 27, 0.12);
+  --border-strong: rgba(30, 26, 27, 0.24);
 
   --berry: #8c2f47;
   --berry-dark: #6f2236;
   --blush: #f3e8eb;
-  --gold: #8c7046;
+  --gold: #735830;
   --gold-soft: #f1eadf;
 
   --radius-sm: 4px;
@@ -92,6 +92,34 @@ textarea {
 
 button {
   cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--berry);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: top 0.18s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
 }
 
 .container {
@@ -1789,6 +1817,42 @@ button {
   color: var(--berry);
 }
 
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.consent-check input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--berry);
+  cursor: pointer;
+}
+
+.consent-check a {
+  color: var(--berry);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.consent-check.is-error {
+  border-color: var(--berry);
+  background: var(--blush);
+}
+
 .summary-head {
   display: flex;
   align-items: center;
@@ -2240,10 +2304,77 @@ a.contact-card:hover {
   color: var(--ink-soft);
 }
 
+.legal-body ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.legal-body li {
+  margin-bottom: 6px;
+}
+
+.legal-body code {
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--bg-tinted);
+  color: var(--ink);
+}
+
 .legal-body a {
   color: var(--berry);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* ---------- Cookie Notice Banner ---------- */
+.cookie-banner {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  max-width: 780px;
+  margin-inline: auto;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.cookie-banner-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.cookie-banner-text a {
+  color: var(--berry);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .legal-actions {
@@ -3107,5 +3238,29 @@ a.contact-card:hover {
     padding: 10px 16px;
     max-width: calc(100% - 28px);
     text-align: center;
+  }
+
+  .cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 80px;
+    padding: 14px;
+  }
+
+  .cookie-banner-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .cookie-banner-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cookie-banner-actions .btn {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 12px;
   }
 }

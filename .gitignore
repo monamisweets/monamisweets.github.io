@@ -1,1 +1,29 @@
+# Local hosting & build artifacts
 .netlify
+.vercel
+dist/
+build/
+node_modules/
+
+# Environment variables, keys, tokens, and private configs
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets.*
+*secret*.json
+*credentials*.json
+config.local.*
+local.settings.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
